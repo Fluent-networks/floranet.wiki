@@ -3,6 +3,7 @@
 * LoraWAN Overview
 * Configuration
 * Running Floranet
+* Test Network
 * Application Servers
 
 
