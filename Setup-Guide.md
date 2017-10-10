@@ -14,8 +14,11 @@ Floranet requires the following prerequisties:
 
 On MacOS, install the following software components.
 **Postgres**
+
 Review the [Postgres MacOS packages](https://www.postgresql.org/download/macosx/) and choose an installation method or project as outlined.
-Once installed, create a user and a database for Floranet using the psql command line tool. We will create a user 'floranet' with password 'florapass'.
+Once installed, create a user and a database for Floranet using the psql command line tool. 
+
+First we will create a user 'floranet' with password 'florapass'.
 ```
 > psql postgres
 # CREATE ROLE floranet WITH LOGIN PASSWORD 'florapass';
