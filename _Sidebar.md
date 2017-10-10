@@ -1,5 +1,4 @@
-### Lora Overview
-***
+# Lora Overview
 [[Quick start]]
 
 [[Browser benefits]]
