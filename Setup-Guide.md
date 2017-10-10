@@ -20,7 +20,10 @@ Once installed, create a user and a database for Floranet using the psql command
 > psql postgres
 # CREATE ROLE floranet WITH LOGIN PASSWORD 'florapass';
 ```
-
+Now create a database 'floranet' and grant the user created above full access.
+```
+# CREATE DATABASE floranet;
+# GRANT ALL PRIVILEGES ON DATABASE floranet TO floranet;
 
 **Python 2.7**
 
@@ -29,5 +32,10 @@ Python 2.7.10 is installed as default on MacOS.
 **Libpq-dev**
 
 Libpq-dev is a requirement for the psycopg2 Postgres driver used by Floranet. It provides development header files for the officcal Postgres libpq client library. Libpq-dev can be installed on MacOS using [https://brew.sh/](Homebrew):
-`brew install libpq-dev`
+```
+> brew install libpq-dev
+```
+
+
+
 
