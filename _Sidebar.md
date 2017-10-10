@@ -1,5 +1,5 @@
 ### Lora Overview
-[[Quick start]]
+[Prerequisites]((https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#prerequisites)
 
 [[Browser benefits]]
 
