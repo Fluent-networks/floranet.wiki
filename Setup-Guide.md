@@ -13,6 +13,7 @@ Floranet requires the following prerequisties:
 ### MacOS
 
 On MacOS, install the following software components.
+
 **Postgres**
 
 Review the [Postgres MacOS packages](https://www.postgresql.org/download/macosx/) and choose an installation method or project as outlined.
