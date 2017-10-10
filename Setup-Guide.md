@@ -14,8 +14,7 @@ Install the following software components.
 
 **Postgres**
 
-Review the Postgres [MacOS packages](https://www.postgresql.org/download/macosx/) and choose an installation method or project as outlined.
-Once installed, create a user and a database for Floranet using the psql command line tool. 
+Review the Postgres [MacOS packages](https://www.postgresql.org/download/macosx/) and choose an installation method or project as outlined. Once installed, create a user and a database for Floranet using the psql command line tool. 
 
 Create a user 'floranet' with password 'florapass'.
 ```
@@ -45,6 +44,7 @@ $ brew install libpq-dev
 Install the following software components.
 
 **Postgres**
+
 To install PostgreSQL:
 ```
 $ sudo apt install postgresql
