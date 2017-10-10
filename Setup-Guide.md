@@ -1,6 +1,6 @@
 [Home](https://github.com/Fluent-networks/floranet/wiki) > [Setup Guide](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide)
 
-Floranet is supported on MacOS High Sierra and Ubuntu Linux 16.04. Other operating systems can be supported, provided the prerequisite software is available and configured.
+Floranet is supported on MacOS 10.13 and Ubuntu Linux 16.04. Other operating systems can be supported, provided the prerequisite software is available and configured.
 
 
 ## Prerequisites
