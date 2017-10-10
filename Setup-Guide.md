@@ -11,6 +11,7 @@ Floranet requires the following prerequisties:
 
 
 ### MacOS
+
 On MacOS, install the following software components.
 **Postgres**
 Review the [Postgres MacOS packages](https://www.postgresql.org/download/macosx/) and choose an installation method or project as outlined.
@@ -22,9 +23,11 @@ Once installed, create a user and a database for Floranet using the psql command
 
 
 **Python 2.7**
+
 Python 2.7.10 is installed as default on MacOS.
 
 **Libpq-dev**
+
 Libpq-dev is a requirement for the psycopg2 Postgres driver used by Floranet. It provides development header files for the officcal Postgres libpq client library. Libpq-dev can be installed on MacOS using [https://brew.sh/](Homebrew):
 `brew install libpq-dev`
 
