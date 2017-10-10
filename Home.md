@@ -5,7 +5,7 @@ This wiki provides user documentation for installation, configuration and manage
 ## Quick Navigation
 
 | LoRa Overview | Setup Guide | Reference Network | REST Interface |
-| ------------- | ----------- | ----------------- | -------------- |
+| :-----------: | :---------: | :---------------: | :------------: |
 | ![LoRa](https://www.dropbox.com/s/wmdvq1bmekzffbb/lora.png?raw=1) | 
 
 
