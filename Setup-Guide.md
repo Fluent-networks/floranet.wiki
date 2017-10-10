@@ -3,7 +3,7 @@
 Floranet is supported on MacOS High Sierra and Ubuntu Linux 16.04. Other operating systems can be supported, provided the prerequisite software is available and configured.
 
 
-## [Prerequisites]
+## Prerequisites
 Floranet requires the following prerequisties:
 * PostgreSQL 9.3+
 * Python 2.7
