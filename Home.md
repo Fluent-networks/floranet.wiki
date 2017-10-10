@@ -4,11 +4,9 @@ This wiki provides user documentation for installation, configuration and manage
 
 ## Quick Navigation
 
-[image](https://cdn2.iconfinder.com/data/icons/classic-development-circle/512/system-256.png)
-
 | LoRa Overview | Setup Guide | Reference Network | REST Interface |
 | ------------- | ----------- | ----------------- | -------------- |
-| [[https://github.com/username/repository/blob/master/img/octocat.png|alt=image]] | 
+| ![](https://cdn2.iconfinder.com/data/icons/classic-development-circle/512/system-256.png) | 
 
 
 
