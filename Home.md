@@ -6,7 +6,7 @@ This wiki provides user documentation for installation, configuration and manage
 
 | LoRa Overview | Setup Guide | Reference Network | REST Interface |
 | ------------- | ----------- | ----------------- | -------------- |
-| [[https://github.com/username/repository/blob/master/img/octocat.png|alt=octocat]] | 
+| [[https://github.com/username/repository/blob/master/img/octocat.png|alt=image]] | 
 
 
 
