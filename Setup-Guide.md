@@ -19,7 +19,7 @@ Once installed, create a user and a database for Floranet using the psql command
 
 Create a user 'floranet' with password 'florapass'.
 ```
-> psql postgres
+$ psql postgres
 # CREATE ROLE floranet WITH LOGIN PASSWORD 'florapass';
 ```
 
@@ -53,7 +53,7 @@ Once installed, create a user and a database for Floranet using the psql command
 
 Create a user 'floranet' with password 'florapass'.
 ```
-> sudo -u postgres psql template1
+$ sudo -u postgres psql template1
 # CREATE ROLE floranet WITH LOGIN PASSWORD 'florapass';
 ```
 
