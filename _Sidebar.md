@@ -1,9 +1,7 @@
-* Home
-* Getting Started
-* LoraWAN Overview
-* Configuration
-* Running Floranet
-* Test Network
-* Application Servers
+* [https://github.com/Fluent-networks/floranet/wiki](Home)
+* [Lora Overview](https://github.com/Fluent-networks/floranet/wiki/LoRa-Overview)
+* [Setup Guide](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide)
+* [Refernece Network](https://github.com/Fluent-networks/floranet/wiki/Reference-Network)
+* [App Interfaces](https://github.com/Fluent-networks/floranet/wiki/Application-Interfaces)
 
 
