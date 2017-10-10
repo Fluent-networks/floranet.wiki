@@ -4,14 +4,13 @@ Floranet is supported on MacOS High Sierra and Ubuntu Linux 16.04. Other operati
 
 ## Prerequisites
 Floranet requires the following prerequisties:
-* Postgres 9.3+
+* PostgreSQL 9.3+
 * Python 2.7
 * Libpq-dev
 
-
 ### MacOS
 
-On MacOS, install the following software components.
+Install the following software components.
 
 **Postgres**
 
@@ -39,6 +38,35 @@ Python 2.7.10 is installed as default on MacOS.
 Libpq-dev is a requirement for the psycopg2 Postgres driver used by Floranet. It provides development header files for the offical Postgres libpq client library. The package can be installed using [Homebrew](https://brew.sh):
 ```
 > brew install libpq-dev
+```
+
+### Ubuntu
+
+Install the following software components.
+
+**Postgres**
+To install PostgreSQL:
+```
+$ sudo apt install postgresql
+```
+Once installed, create a user and a database for Floranet using the psql command line tool. 
+
+Create a user 'floranet' with password 'florapass'.
+```
+> sudo -u postgres psql template1
+# CREATE ROLE floranet WITH LOGIN PASSWORD 'florapass';
+```
+
+Then create a database 'floranet' and grant the user created above full access.
+```
+# CREATE DATABASE floranet;
+# GRANT ALL PRIVILEGES ON DATABASE floranet TO floranet;
+```
+
+**Python**
+Ubuntu 16.04 comes by default with Python 3.5.1 installed. Python 2 can be installed using:
+```
+$ sudo apt install python
 ```
 
 
