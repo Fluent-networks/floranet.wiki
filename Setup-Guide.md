@@ -37,7 +37,7 @@ Python 2.7.10 is installed as default on MacOS.
 
 Libpq-dev is a requirement for the psycopg2 Postgres driver used by Floranet. It provides development header files for the offical Postgres libpq client library. The package can be installed using [Homebrew](https://brew.sh):
 ```
-> brew install libpq-dev
+$ brew install libpq-dev
 ```
 
 ### Ubuntu
@@ -69,6 +69,12 @@ Ubuntu 16.04 comes by default with Python 3.5.1 installed. Python 2 can be insta
 $ sudo apt install python
 ```
 
+**Libpq-dev**
+
+Libpq-dev is a requirement for the psycopg2 Postgres driver used by Floranet. It provides development header files for the offical Postgres libpq client library. The package can be installed using:
+```
+$ sudo apt install libpq-dev
+```
 
 
 
