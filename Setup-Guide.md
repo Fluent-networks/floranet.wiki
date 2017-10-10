@@ -24,10 +24,12 @@ First we will create a user 'floranet' with password 'florapass'.
 > psql postgres
 # CREATE ROLE floranet WITH LOGIN PASSWORD 'florapass';
 ```
+
 Now create a database 'floranet' and grant the user created above full access.
 ```
 # CREATE DATABASE floranet;
 # GRANT ALL PRIVILEGES ON DATABASE floranet TO floranet;
+```
 
 **Python 2.7**
 
