@@ -81,11 +81,17 @@ $ sudo apt install libpq-dev
 
 Clone the repository:
 
+```
 $ git clone https://github.com/Fluent-networks/floranet.git
+```
 
 Run setup.py to install to the system or your virtual environment:
 
+
+```
 $ sudo python setup.py install
+```
+
 
 
 
