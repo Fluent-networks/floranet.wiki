@@ -1,7 +1,7 @@
 ### Setup Guide
 [Prerequisites](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#prerequisites)
 
-[[Browser benefits]]
+[Installation](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#installation)
 
 [[Features]]
 
