@@ -94,7 +94,7 @@ $ sudo python setup.py install
 
 **Database Migration**
 
-To create the database tables, first edit the file ```config/database.cfg```. This file is read by the alembic migration tool to connect to the database, including PostgreSQL host, database, username and password. The file shown below are assigned the example parameters provided in the Prerequities section above.
+To create the database tables, first edit the file ```config/database.cfg```. This file is read by the alembic migration tool to connect to the database, including PostgreSQL host, database, username and password parameters. The file  below shows the parameters provided in the Prerequities section above.
 
 ```
 # Database connection parameters
@@ -111,6 +111,7 @@ To run the migration, change to the ```alembic``` directory and run the migratio
 $ cd floranet/data
 $ alembic upgrade head
 ```
+
 
 
 
