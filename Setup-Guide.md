@@ -101,7 +101,7 @@ To create the database tables, first edit the file ```config/database.cfg```. Th
 [database]
 host = localhost
 user = postgres
-password = postpass
+password = florapass
 database = floranet
 ```
 
