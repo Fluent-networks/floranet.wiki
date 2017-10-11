@@ -92,6 +92,19 @@ Run setup.py to install to the system or your virtual environment:
 $ sudo python setup.py install
 ```
 
+**Database Migration**
+
+To create the database tables, first edit the file ```config/database.cfg```. This file is read by the alembic migration tool to connect to the database, including PostgreSQL host, database, username and password. The file shown below are assigned the example parameters provided in the Prerequities section above.
+
+```
+# Database connection parameters
+[database]
+host = localhost
+user = postgres
+password = postpass
+database = floranet
+```
+
 
 
 
