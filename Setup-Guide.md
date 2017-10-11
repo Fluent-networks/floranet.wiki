@@ -105,6 +105,14 @@ password = postpass
 database = floranet
 ```
 
+To run the migration, change to the ```alembic``` directory and run the migration.
+
+```
+$ cd floranet/data
+$ alembic upgrade head
+```
+
+
 
 
 
