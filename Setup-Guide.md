@@ -237,14 +237,24 @@ The available system configuration parameters are listed in the table below.
 | **webport** | Integer **0** to **65535** | The management port that the server will listen on for REST requests. | Default is **8000**. Note if this port is changed, you need to restart **floracmd** with the new setting. |
 | **apitoken** | Alphanumeric string | The API token used for connecting to the server via **floracmd** | Note if this is changed, you need to restart **floracmd** with the new token string. |
 | **freqband** | **US915** &#124; **AU915** &#124; **EU868** | The LoRa frequency band being used. | Floranet currently supports the US (**US915**), Australian (**AU915**) and Eurpoean (**EU868**) bands. Default is **US915** |
-| **netid** | Six octet hex **0xnnnnnn** (n = 0 to f) | Identifies a LoRa network. Note that the 7 LSB of the NetID must match the 7 MSB of devices' devaddr. | Default is **0x010203** (Local: Experimental nodes). |
+| **netid** | Six octet hex **nnnnnn** (n = 0 to f) | Identifies a LoRa network. Note that the 7 LSB of the NetID must match the 7 MSB of devices' devaddr. | Default is **0x010203** (Local: Experimental nodes). |
 | **duplicateperiod** | Integer **0** to **60** | The time in seconds that the server will cache messages in order to remove duplicates received from different gateways. | Default is **10** seconds. To disable, set to zero. |
 | **fcrelaxed** | **yes** &#124; **no** | Whether the server will accept a reset of a device's frame count to zero. | Caters for devices that restart and cannot persistently store their previous frame count value. Default is **yes** |
-| **otaastart** | Devaddr 32 bit hex **0xnnnn.nnnn** (n = 0 to f) | The starting address of the OTAA range. OTAA devices will receive a device address from within the defined start - end range. | Default is **0x0600.0001** |
-| **otaaend** | Devaddr 32 bit hex **0xnnnn.nnnn** (n = 0 to f) | The final address of the OTAA range. OTAA devices will receive a device address from within the defined start - end range. | Default is **0x060f.ffff** |
+| **otaastart** | Devaddr 32 bit hex **nnnn.nnnn** (n = 0 to f) | The starting address of the OTAA range. OTAA devices will receive a device address from within the defined start - end range. | Default is **0x0600.0001** |
+| **otaaend** | Devaddr 32 bit hex **nnnn.nnnn** (n = 0 to f) | The final address of the OTAA range. OTAA devices will receive a device address from within the defined start - end range. | Default is **0x060f.ffff** |
 | **macqueueing** | **yes**  &#124; **no** | MAC message queuing. If enabled, downstream MAC addresses will be queued and piggybacked onto the next downstream message. | Default is **yes** |
 | **macqueuelimit** | Integer **60** to **86400** | The time in seconds that the server will queue MAC messages. | Default is **120** seconds. |
 
+**Examples**
+Example system configuration commands.
+
+Set the LoRa frequency band to Australian 915 MHz band.
+```
+floranet> system set freqband=AU915
+floranet> 
+```
+
+Set the network ID to 0x010218
 
 
 
