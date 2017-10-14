@@ -447,6 +447,60 @@ Application EUI: 0a0b.0c0d.0a0b.0c0d
 ```
 
 
+## Application Properties
+
+Application properties are an optional method that allow devices to efficiently send data values, mapping LoRa message data to upstream application server messages. Application properties use LoRaWAN ports to identify application data as a particular data type, enabling efficient transfer of application data within LoRa's constrained payload size. 
+
+An example serves to illustrate the use of application properties. Assume we have devices are required to transmit a temperature measurement to an Azure application. An example Floranet to Azure (device-to-cloud) JSON encoded message payload message might look like:
+```
+{ Temperature: 42.4620 }
+```
+Assuming the device is operating in the US915 LoRaWAN band at DR0, the maximum payload is 11 bytes. Assuming simple ASCII encoding, the message above cannot be accommodated in one message, as it requires 24 bytes.
+
+Application properties serve to map LoRa message data to application interface messages. An application property has the following parameters.
+
+| Parameter | Values | Description | Comment |
+| --------- | ------------ | ----------- | ------- |
+| **port** | **1** to **223** | LoRaWAN port |  |
+| **name** | Alphanumeric string | Property name |  |
+| **type** | Alphanumeric string | Data type | Allowable data types are defined by Python's [struct](https://docs.python.org/2/library/struct.html) standard library module. |
+
+In the example above, we may define an application property using port 21 with a name of **Temperature** and data type **float**. In this case, the device sends a 4-byte binary value using LoRaWAN port 21, and the message is sent upstream in the correct format.
+
+To add, modify and delete application properties, use the **property** command, with the appeui as the first argument.
+
+**Examples**
+
+* Add a new float data type property called Temperature using port 21.
+```
+floranet> property add 0a0b.0c0d.0a0b.0c0d name=Temperature type=float port=21
+```
+
+* Add a new integer data type property called Serial using port 22.
+```
+floranet> property add 0a0b.0c0d.0a0b.0c0d name=Serial type=int port=22
+```
+
+Show the application and verify the properies are added.
+```
+floranet> app show 0a0b.0c0d.0a0b.0c0d
+Application EUI: 0a0b.0c0d.0a0b.0c0d
+          name: Test
+          domain: fluentnetworks.com.au
+          fport: 15
+          interface: 2
+          Properties:
+            21  Temperature:float
+            22  Serial:int
+```
+
+
+
+ 
+
+
+
+
 
 
 
