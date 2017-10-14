@@ -122,9 +122,10 @@ $ floranet -c [config] -l [logfile] -d -f
 
 The parameters are:
 * ``-c [config]``: Use database configuration file _config_. If omitted the default ```database.cfg``` will be used.
+* ```-f```: Log in foregound to stdout. If this is set, the log file parameter is ignored.
 * ```-l [logfile]```: Log to _logfile_. By default, floranet will log to ```/tmp/floranet.log```.
 * ```-d```: Enable debug mode. The floranet log will include detailed debug information.
-* ```-f```: Log in foregound to stdout. If this is set, the log file parameter is ignored.
+
 
 
 
