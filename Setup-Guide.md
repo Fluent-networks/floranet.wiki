@@ -246,33 +246,34 @@ The available system configuration parameters are listed in the table below.
 | **macqueuelimit** | Integer **60** to **86400** | The time in seconds that the server will queue MAC messages. | Default is **120** seconds. |
 
 **Examples**
+
 Example system configuration commands.
 
-Set the LoRa frequency band to Australian 915 MHz band.
+*Set the LoRa frequency band to Australian 915 MHz band.
 ```
 floranet> system set freqband=AU915
 floranet> 
 ```
 
-Set the network ID to 0x010218
+* Set the network ID to 0x010218
 ```
 floranet> system set netid=010218
 floranet> 
 ```
 
-Set the OTAA start and end addresses to match the netid above.
+* Set the OTAA start and end addresses to match the netid above.
 ```
 floranet> system set otaastart=0c00.0001 otaaend=0c0f.ffff
 floranet> 
 ```
 
-Turn macqueuing on, and set the queue to ten minutes.
+* Turn macqueuing on, and set the queue to ten minutes.
 ```
 floranet> system set macqueueing=yes macqueuelimit=600
 floranet> 
 ```
 
-Show the system configuration.
+* Show the system configuration.
 floranet> system show
 System: floranet at localhost:8000
           Network interface: 0.0.0.0
