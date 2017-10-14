@@ -126,6 +126,23 @@ The parameters are:
 * ```-l [logfile]```: Log to _logfile_. By default, floranet will log to ```/tmp/floranet.log```.
 * ```-d```: Enable debug mode. The floranet log will include detailed debug information.
 
+The first time that floranet is started, it will create a factory default configuration. The defaults used are described in the configuration section below. The example log output below shows this process.
+
+```
+$ floranet -c database.cfg -f
+2017-10-14T15:27:12+1000 [Floranet#info] Starting up
+2017-10-14T15:27:12+1000 [Floranet#info] Reading database configuration from ../config/database.cfg
+**2017-10-14T15:27:12+1000 [Floranet#info] No system configuration found. Loading factory defaults**
+2017-10-14T15:27:12+1000 [Floranet#info] Initialising the server
+2017-10-14T15:27:12+1000 [Floranet#info] Starting the server
+2017-10-14T15:27:12+1000 [Floranet#info] Starting the web server
+2017-10-14T15:27:12+1000 [-] Site starting on 8000
+2017-10-14T15:27:12+1000 [twisted.web.server.Site#info] Starting factory <twisted.web.server.Site instance at 0x109deb200>
+2017-10-14T15:27:12+1000 [Floranet#info] Starting the LoRaWAN interface
+2017-10-14T15:27:12+1000 [-] LoraWAN starting on 1700
+2017-10-14T15:27:12+1000 [-] Starting protocol <floranet.lora.wan.LoraWAN instance at 0x109dee248>
+```
+
 ## Configuration
 
 ### Overview
