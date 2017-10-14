@@ -11,6 +11,8 @@
 
 [Application Interfaces](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#application-interfaces)
 
+[Application Properties](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#application-properties)
+
 * [Home](https://github.com/Fluent-networks/floranet/wiki)
 * [Lora Overview](https://github.com/Fluent-networks/floranet/wiki/LoRa-Overview)
 * [Setup Guide](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide)
