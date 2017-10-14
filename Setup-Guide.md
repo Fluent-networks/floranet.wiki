@@ -303,8 +303,8 @@ Application parameters are listed in the table below.
 | --------- | ------------ | ----------- | ------- |
 | **name** | Alphanumeric string | The name used to identify an application. |  |
 | **domain** | Alphanumeric string | Identifies an owning customer domain. |  Optional. |
-| **appeui** | 16 octet hex **nnnn.nnnn.nnnn.nnnn** (n = o to f) | Unique application identifier. | |
-| **appkey** | 16 octet hex **nnnn.nnnn.nnnn.nnnn** (n = o to f) | Secret key used for encryption. | |
+| **appeui** | 16 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Unique application identifier. | |
+| **appkey** | 16 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Secret key used for encryption. | |
 | **appnonce** | 3 octet hex *nnn* (n = 0 to f) | Nonce used for join requests. | Random number. |
 | **fport** | Integer **1** to **223** | LoraWAN port used for messages. |  |
 | **appinterface_id** | Integer | Identifies the Application interface associated with this application | See **Application Interfaces** below. |
