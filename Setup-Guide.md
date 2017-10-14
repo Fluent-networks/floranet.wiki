@@ -249,7 +249,7 @@ The available system configuration parameters are listed in the table below.
 
 Example system configuration commands.
 
-*Set the LoRa frequency band to Australian 915 MHz band.
+* Set the LoRa frequency band to Australian 915 MHz band.
 ```
 floranet> system set freqband=AU915
 floranet> 
@@ -274,6 +274,7 @@ floranet>
 ```
 
 * Show the system configuration.
+```
 floranet> system show
 System: floranet at localhost:8000
           Network interface: 0.0.0.0
