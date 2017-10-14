@@ -7,6 +7,7 @@
 
 [System](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#system)
 
+[Applications](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#applications)
 
 * [Home](https://github.com/Fluent-networks/floranet/wiki)
 * [Lora Overview](https://github.com/Fluent-networks/floranet/wiki/LoRa-Overview)
