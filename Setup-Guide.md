@@ -403,7 +403,7 @@ ID  Name                    Type
 
 * Assign the new interface to an application.
 ```
-floranet> app set 0a0b.0c0d.0a0b.0c0d app_interface=1
+floranet> app set 0a0b.0c0d.0a0b.0c0d interface=1
 Application EUI: 0a0b.0c0d.0a0b.0c0d
           name: Test
           domain: fluentnetworks.com.au
@@ -414,6 +414,36 @@ Application EUI: 0a0b.0c0d.0a0b.0c0d
 
 * Create a new Azure interface.
 
+```
+floranet> interface add azure name="Azure IoT Hub" protocol=https iothost=test-azure022.azure-devices.net keyname=iothubowner keyvalue='oCk9sf4lCgqCQ1nMMk22HYDU6vVc5wgipQfXK9u7STc8=' pollinterval=25
+floranet> interface show all
+ID  Name                    Type           
+  1 Test Interface          Reflector     
+  2 Azure IoT Hub           Azure HTTPS 
+```
+
+* Show the new interface details
+```
+floranet> interface show 2
+          name: Azure IoT Hub
+          protocol: HTTPS
+          key name: iothubowner
+          key value: oCk9sf4lCgqCQ1nMMk22HYDU6vVc5wgipQfXK9u7STc8=
+          Polling interval: 25 minutes
+          status: Started
+```
+
+* Assign this interface to our application.
+```
+floranet> app set 0a0b.0c0d.0a0b.0c0d interface=2
+floranet> app show 0a0b.0c0d.0a0b.0c0d
+Application EUI: 0a0b.0c0d.0a0b.0c0d
+          name: Test
+          domain: fluentnetworks.com.au
+          fport: 15
+          interface: 2
+          Properties:
+```
 
 
 
