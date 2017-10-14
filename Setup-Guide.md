@@ -362,7 +362,7 @@ floranet> app delete 0a0a.0b0b.0c0c.0d0d
 
 Floranet uses the concept of Application Interfaces in order to define how the network server delivered data received from devices to an upstream application server, and how messages received from an application server are delivered to devices.
 
-The **interface** command is used to create, modify and delete application interfaces.
+The **interface** command is used to create, modify and delete application interfaces. To assign an interface to an application, use the **app set** command with an **interface=[id]** command.
 
 Currently, Floranet supports two types of application interfaces:
 * Reflector: A generic application interface only useful for testing. This interface simply takes the received data from the network server, and sends it back to the device that it was received from.
@@ -404,6 +404,7 @@ ID  Name                    Type
 * Assign the new interface to an application.
 ```
 floranet> app set 0a0b.0c0d.0a0b.0c0d interface=1
+floranet> app showw 0a0b.0c0d.0a0b.0c0d
 Application EUI: 0a0b.0c0d.0a0b.0c0d
           name: Test
           domain: fluentnetworks.com.au
