@@ -117,7 +117,7 @@ $ alembic upgrade head
 The command line for starting floranet is:
 
 ```
-$ floranet -c [config] -l [logfile] -d -f
+$ floranet -c [config] -f -l [logfile] -d
 ```
 
 The parameters are:
