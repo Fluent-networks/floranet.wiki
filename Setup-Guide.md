@@ -126,8 +126,9 @@ The parameters are:
 * ```-l [logfile]```: Log to _logfile_. By default, floranet will log to ```/tmp/floranet.log```.
 * ```-d```: Enable debug mode. The floranet log will include detailed debug information.
 
+## Configuration
 
-
+Floranet is configured using a command-line tool called **floracmd**. floracmd allows you to configure all aspects on the server and network, including the server configuration, applications, application interfaces, gateways and devices. 
 
 
 
