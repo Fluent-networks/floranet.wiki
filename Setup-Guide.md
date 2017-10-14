@@ -347,6 +347,18 @@ Application EUI: 0a0a.0b0b.0c0c.0d0d
           interface: -
 ```
 
+* Delete the application 0a0b.0c0d.0a0b.0c0d.
+```
+floranet> app delete 0a0b.0c0d.0a0b.0c0d
+Error: Cannot delete - devices exist with Application EUI 0a0b.0c0d.0a0b.0c0d
+```
+
+Note that floranet will not permit applications to be deleted if there are devices associated with the application. Let's try deleting 0a0a.0b0b.0c0c.0d0d.
+```
+floranet> app delete 0a0a.0b0b.0c0c.0d0d
+```
+
+
 
 
 
