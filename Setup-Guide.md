@@ -289,6 +289,33 @@ System: floranet at localhost:8000
 floranet> 
 ```
 
+## Applications
+
+Applications represent groupings of devices that are associated with an upstream application server. Applications are uniquely represented within a network server by an AppEUI parameter, and all devices associated with that application must have prior knowledge of the application parameters.
+
+Floranet associates devices with applications using the AppEUI, and implements a concept knows as application interfaces, as a property of an application, to define how messages are send and received between devices and the upstream application server. Note that multiple applications may be associated with a given application interface.
+
+The *app* command is used to create, modify and delete applications.
+
+Application parameters are listed in the table below.
+
+
+| Parameter | Values | Description | Comment |
+| --------- | ------------ | ----------- | ------- |
+| **name** | Alphanumeric string | The name used to identify an application. |  |
+| **appeui** | 16 octet hex identifer **nnnn.nnnn.nnnn.nnnn** (n = o to f) | Unique application identifier. | |
+| **domain** | Alphanumeric string | Identifies an owning customer domain. |  Optional. |
+| **appnonce** | 3 octet hex *nnn* (n = 0 to f) | Nonce used for join requests. | Random number. |
+| **appkey** | 16 octet secret key used for encryption **nnnn.nnnn.nnnn.nnnn** (n = o to f) | |
+| **fport** | Integer **1** to **223** | LoraWAN port used for messages. |  |
+| **appinterface_id** | Integer | Identifies the Application interface associated with this application | See **Application Interfaces** below. |
+
+
+
+
+
+
+
 
 
 
