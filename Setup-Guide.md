@@ -358,6 +358,37 @@ Note that floranet will not permit applications to be deleted if there are devic
 floranet> app delete 0a0a.0b0b.0c0c.0d0d
 ```
 
+## Application Interfaces
+
+Floranet uses the concept of Application Interfaces in order to define how the network server delivered data received from devices to an upstream application server, and how messages received from an application server are delivered to devices.
+
+Currently, Floranet supports two types of application interfaces:
+* Reflector: A generic application interface only useful for testing. This interface simply takes the received data from the network server, and sends it back to the device that it was received from.
+* Azure: Used to communicate with Microsoft's Azure IoT platform. Currently, Floranet only supports the  Azure HTTPS protocol to send time-series telemetry and alerts from devices, and to receive Azure IoT cloud-to-device messages.
+
+The parameters associated with these application interfaces are shown below.
+
+### Reflector Interface
+
+| Parameter | Values | Description | Comment |
+| --------- | ------------ | ----------- | ------- |
+| **id** | Integer | Uniquely identifies the interface |  |
+| **type** | Reflector | Identifies the interface type |  |
+| **name** | Alphanumeric string | Interface name |  |
+
+### Azure Interface
+
+| Parameter | Values | Description | Comment |
+| --------- | ------------ | ----------- | ------- |
+| **id** | Integer | Uniquely identifies the interface |  |
+| **type** | Azure | Identifies the interface type |  |
+| **name** | Alphanumeric string | Interface name |  |
+| **protocol** | **HTTPS** | Protocol used for the interface | |
+| **iothost** | Host name | Azure IoT hub host name. | Typically _iothostname_.axure-devices.net |
+
+
+
+
 
 
 
