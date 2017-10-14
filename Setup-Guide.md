@@ -132,20 +132,20 @@ The parameters are:
 
 Floranet provides you with the ability to configure the logical representations of associated LoRa IoT solution elements, including devices, gateways, applications and application interfaces. Fore more information about LoRa technology, refer to the [LoRa Overview](https://github.com/Fluent-networks/floranet/wiki/Lora-Overview).
 
-Floranet is configured using a command-line tool called **floracmd**. floracmd allows you to configure all aspects of the server, the connected LoRa networks, and application server interfaces. floracmd uses a set of CLI commands to communicate with Floranet services via the server's REST management interface.
+Floranet is configured using a command-line tool called **floracmd**. floracmd allows you to configure all aspects of the server, the connected LoRa networks, and application server interfaces. floracmd uses a set of CLI commands to communicate a Floranet server via the server's REST management interface.
 
 ### Starting floracmd
 
 To start floracmd:
 
 ```
-$ floracmd -s [server:port] -t [token] [cmd]
+$ floracmd -s [server:port] -t [token] [command]
 ```
 
 The parameters are:
 * ``-s [server]``: Connect to the floranet server listening at __server__:__port__. If omitted the default ``localhost:8000`` will be used.
 * ``-t` [token]``: Set the security token for connection to the server.
-* ```[cmd]``: Command to be issued to the server. 
+* ``[command]``: Command to be issued to the server. 
 
 Note:
 * The server parameter can be specified using the environment variable FLORANET_SERVER. This will be used if the ``-s`` option is not specified.
