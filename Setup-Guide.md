@@ -130,9 +130,9 @@ The parameters are:
 
 ### Overview
 
-Floranet provides you with the ability to configure the logical representations of associated LoRa IoT solution elements, including devices, gateways, applications and application interfaces. Fore more information about LoRa technology, refer to the [LoRa Overview)[https://github.com/Fluent-networks/floranet/wiki/Lora-Overview].
+Floranet provides you with the ability to configure the logical representations of associated LoRa IoT solution elements, including devices, gateways, applications and application interfaces. Fore more information about LoRa technology, refer to the [LoRa Overview](https://github.com/Fluent-networks/floranet/wiki/Lora-Overview).
 
-Floranet is configured using a command-line tool called **floracmd**. floracmd allows you to configure all aspects of the server and the connected LoRa networks. Floracmd uses a CLI to comunicate with Floranet services via the server's REST management interface.
+Floranet is configured using a command-line tool called **floracmd**. floracmd allows you to configure all aspects of the server, the connected LoRa networks, and application server interfaces. floracmd uses a set of CLI commands to communicate with Floranet services via the server's REST management interface.
 
 ### Starting floracmd
 
