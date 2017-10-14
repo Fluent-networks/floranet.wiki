@@ -252,25 +252,21 @@ Example system configuration commands.
 * Set the LoRa frequency band to Australian 915 MHz band.
 ```
 floranet> system set freqband=AU915
-floranet> 
 ```
 
 * Set the network ID to 0x010218
 ```
 floranet> system set netid=010218
-floranet> 
 ```
 
 * Set the OTAA start and end addresses to match the netid above.
 ```
 floranet> system set otaastart=0c00.0001 otaaend=0c0f.ffff
-floranet> 
 ```
 
 * Turn macqueuing on, and set the queue to ten minutes.
 ```
 floranet> system set macqueueing=yes macqueuelimit=600
-floranet> 
 ```
 
 * Show the system configuration.
