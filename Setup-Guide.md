@@ -232,11 +232,13 @@ The available system configuration parameters are listed in the table below.
 | Parameter | Values | Description | Comment |
 | --------- | ------------ | ----------- | ------- |
 | **name** | Any | The name used to identify the server. | Default is **floranet** |
-| **listen** | Valid IP address | The interfaces the server will listen on for LoRa messages. To listen on all available interfaces, specify **0.0.0.0** | Default is **0.0.0.0** |
+| **listen** | Valid IP address | The interfaces the server will listen on for LoRa messages.  | To listen on all available interfaces, specify **0.0.0.0**. This is the default. |
 | **port** | Integer (0 to 65535) | The LoRaWAN UDP port to listen for LoRaWAN messages on. | Default is **1700** |
 | **webport** | Integer (0 to 65535) | The management port that the server will listen on for REST requests. | Default is **8000**. Note if this port is changed, you need to restart **floracmd** with the new setting. |
 | **apitoken** | Alphanumeric string | The API token used for connecting to the server via **floracmd** | Note if this is changed, you need to restart **floracmd** with the new token string. |
-| **freqband ** | **US915** &#124; **AU915** &#124; **EU868 | The LoRa frequency band being used. Floranet currently supports the US, Australian and EU bands. | Default is **US915** |
+| **freqband ** | **US915** &#124; **AU915** &#124; **EU868** | The LoRa frequency band being used. | Floranet currently supports the US (**US915**), Australian (**AU915**) and Eurpoean (**EU868**) bands. Default is **US915** |
+| **netid** | The LoRa network identifier (NetID) | Identifies a LoRa network. Not the 7 LSB of the NetID must match the 7 MSB of the device Devaddr. | Default is **0x010203** (Local: Experimental nodes). |
+| **duplicateperiod** | The time in seconds that the server will cache messages in order to remove duplicates received from different gateways. | Default is *10*. To disable, set to zero. |
 
 
 
