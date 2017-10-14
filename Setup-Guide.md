@@ -112,7 +112,7 @@ $ cd floranet/data
 $ alembic upgrade head
 ```
 
-## Starting the Server
+**Starting the Server**
 
 The command line for starting floranet is:
 
