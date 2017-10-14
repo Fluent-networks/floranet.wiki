@@ -295,20 +295,56 @@ Applications represent groupings of devices that are associated with an upstream
 
 Floranet associates devices with applications using the AppEUI, and implements a concept knows as application interfaces, as a property of an application, to define how messages are send and received between devices and the upstream application server. Note that multiple applications may be associated with a given application interface.
 
-The *app* command is used to create, modify and delete applications.
+The **app** command is used to create, modify and delete applications.
 
 Application parameters are listed in the table below.
-
 
 | Parameter | Values | Description | Comment |
 | --------- | ------------ | ----------- | ------- |
 | **name** | Alphanumeric string | The name used to identify an application. |  |
-| **appeui** | 16 octet hex identifer **nnnn.nnnn.nnnn.nnnn** (n = o to f) | Unique application identifier. | |
 | **domain** | Alphanumeric string | Identifies an owning customer domain. |  Optional. |
+| **appeui** | 16 octet hex **nnnn.nnnn.nnnn.nnnn** (n = o to f) | Unique application identifier. | |
+| **appkey** | 16 octet hex **nnnn.nnnn.nnnn.nnnn** (n = o to f) | Secret key used for encryption. | |
 | **appnonce** | 3 octet hex *nnn* (n = 0 to f) | Nonce used for join requests. | Random number. |
-| **appkey** | 16 octet secret key used for encryption **nnnn.nnnn.nnnn.nnnn** (n = o to f) | |
 | **fport** | Integer **1** to **223** | LoraWAN port used for messages. |  |
 | **appinterface_id** | Integer | Identifies the Application interface associated with this application | See **Application Interfaces** below. |
+
+**Examples**
+
+Example application configuration commands. Note that the AppEUI parameter must be supplied as the first argument in all cases.
+
+* Create a new application.
+```
+floranet> app add 0a0a.0b0b.0c0c.0d0d name=Test appkey=0937.c721.8c66.0b42 appnonce=3f2 fport=15
+```
+
+* Show all applications.
+```
+floranet> app show all
+Application   AppEUI                  Domain         Fport Interface 
+Test          0a0a.0b0b.0c0c.0d0d     None           15    -         
+Test          0a0b.0c0d.0a0b.0c0d     fluentnetworks 15    1   
+```
+
+* Show the newly created application.
+Application EUI: 0a0a.0b0b.0c0c.0d0d
+          name: Test
+          domain: None
+          fport: 15
+          interface: -
+```
+
+* Modify the fport parameter, then show the application.
+```
+floranet> app set 0a0a.0b0b.0c0c.0d0d fport=22
+floranet> app show 0a0a.0b0b.0c0c.0d0d
+Application EUI: 0a0a.0b0b.0c0c.0d0d
+          name: Test
+          domain: None
+          fport: 22
+          interface: -
+```
+
 
 
 
