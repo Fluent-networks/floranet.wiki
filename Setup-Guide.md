@@ -231,7 +231,7 @@ The available system configuration parameters are listed in the table below.
 
 | Parameter | Values | Description | Comment |
 | --------- | ------------ | ----------- | ------- |
-| **name** | Any | The name used to identify the server. | Default is **floranet** |
+| **name** | Alphanumeric string | The name used to identify the server. | Default is **floranet** |
 | **listen** | Valid IP address | The interfaces the server will listen on for LoRa messages.  | To listen on all available interfaces, specify **0.0.0.0**. This is the default. |
 | **port** | Integer **0** to **65535** | The LoRaWAN UDP port to listen for LoRaWAN messages on. | Default is **1700** |
 | **webport** | Integer **0** to **65535** | The management port that the server will listen on for REST requests. | Default is **8000**. Note if this port is changed, you need to restart **floracmd** with the new setting. |
