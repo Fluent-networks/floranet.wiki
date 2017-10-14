@@ -327,6 +327,7 @@ Test          0a0b.0c0d.0a0b.0c0d     fluentnetworks 15    1
 ```
 
 * Show the newly created application.
+```
 Application EUI: 0a0a.0b0b.0c0c.0d0d
           name: Test
           domain: None
@@ -335,6 +336,7 @@ Application EUI: 0a0a.0b0b.0c0c.0d0d
 ```
 
 * Modify the fport parameter, then show the application.
+
 ```
 floranet> app set 0a0a.0b0b.0c0c.0d0d fport=22
 floranet> app show 0a0a.0b0b.0c0c.0d0d
