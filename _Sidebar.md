@@ -5,7 +5,7 @@
 
 [Configuration](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#configuration)
 
-[[System]](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#system)
+[System](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#system)
 
 
 * [Home](https://github.com/Fluent-networks/floranet/wiki)
