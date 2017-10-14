@@ -155,7 +155,7 @@ Note:
 For example, to start the floracmd interactive shell, connecting to a server running at localhost:8000 and using the server default token, issue the following commands.
 
 ```
-$ export FLORANET_TOKEN=export FLORANET_TOKEN="IMxHj@wfNkym@*+V85Rs^G<QXMD~p[eaX3S=_D8f7{z0q{GN"
+$ export FLORANET_TOKEN="IMxHj@wfNkym@*+V85Rs^G<QXMD~p[eaX3S=_D8f7{z0q{GN"
 $ floracmd 
 Using floranet server localhost:8000
 floranet> 
