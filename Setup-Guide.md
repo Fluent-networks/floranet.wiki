@@ -180,6 +180,58 @@ floranet>
 
 For the remainder of this guide, we will assume configuration commands are issued from the interactive shell, as indicated by the ``floranet>`` prompt.
 
+At the prompt, help is available for each command by issuing the **help** command.
+```
+floranet> help
+
+Documented commands (type help <topic>):
+========================================
+app  device  gateway  interface  property  system
+
+Undocumented commands:
+======================
+exit  help  quit
+
+floranet> help system
+Usage: system [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  set   set system configuration parameters.
+  show  show the system configuration.
+floranet>
+```
+
+### System
+
+The **system** command shows and modifies the current Floranet server configuration. Assuming the default configuration is loaded, we can view the configuration as follows:
+
+```
+floranet> system show
+System: floranet at localhost:8000
+          Network interface: 0.0.0.0
+          LoraWAN port: 1700
+          Web server port: 8000
+          Frequency band: US915
+          Network ID: 0x01.02.03
+          OTAA Address Range: 0x0600.0001 - 0x060f.ffff
+          ADR enabled: Yes
+          ADR margin: 0.0 dB
+          ADR cycle time: 9000 s
+          ADR message time: 10 s
+          Relaxed frame count: Yes
+          MAC queueing: Yes
+          MAC queue limit: 120 s
+floranet> 
+```
+
+The available system configuration parameters are listed in the table below.
+
+| Parameter | Valid values | Description | Comment |
+| **name** | Any | The name used to identify the server. | |
+| **listen** | Valid IP address | The interfaces the server will listen on for LoRa messages. To listen on all available interfaces, specify **0.0.0.0** | |
 
 
 
