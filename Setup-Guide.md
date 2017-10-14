@@ -204,7 +204,7 @@ Commands:
 floranet>
 ```
 
-### System
+## System
 
 The **system** command shows and modifies the current Floranet server configuration. Assuming the default configuration is loaded, we can view the configuration as follows:
 
