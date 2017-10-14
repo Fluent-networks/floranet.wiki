@@ -128,7 +128,42 @@ The parameters are:
 
 ## Configuration
 
-Floranet is configured using a command-line tool called **floracmd**. floracmd allows you to configure all aspects on the server and network, including the server configuration, applications, application interfaces, gateways and devices. 
+### Overview
+
+Floranet provides you with the ability to configure the logical representations of associated LoRa IoT solution elements, including devices, gateways, applications and application interfaces. Fore more information about LoRa technology, refer to the [LoRa Overview)[https://github.com/Fluent-networks/floranet/wiki/Lora-Overview].
+
+Floranet is configured using a command-line tool called **floracmd**. floracmd allows you to configure all aspects of the server and the connected LoRa networks. Floracmd uses a CLI to comunicate with Floranet services via the server's REST management interface.
+
+### Starting floracmd
+
+To start floracmd:
+
+```
+$ floracmd -s [server:port] -t [token] [cmd]
+```
+
+The parameters are:
+* ``-s [server]``: Connect to the floranet server listening at __server__:__port__. If omitted the default ``localhost:8000`` will be used.
+* ``-t` [token]``: Set the security token for connection to the server.
+* ```[cmd]``: Command to be issued to the server. 
+
+Note:
+* The server parameter can be specified using the environment variable FLORANET_SERVER. This will be used if the ``-s`` option is not specified.
+* The token parameter can be specified using the environment variable FLORANET_TOKEN.This will be used if the ``-t`` option is not specified.
+* If a command is not specified on the command line, floracmd will drop into an interactive shell, allowing multiple commands to be issued.
+
+For example, to start the floracmd interactive shell, connecting to a server running at localhost:8000 and using the server default token, issue the following commands.
+
+```
+$ export FLORANET_TOKEN=export FLORANET_TOKEN="IMxHj@wfNkym@*+V85Rs^G<QXMD~p[eaX3S=_D8f7{z0q{GN"
+$ floracmd 
+Using floranet server localhost:8000
+floranet> 
+```
+
+For the remainder of this guide, we will assume configuration commands are issued from the interactive shell, as indicated by the ``floranet>`` prompt.
+
+
 
 
 
