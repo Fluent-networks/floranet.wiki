@@ -230,6 +230,7 @@ floranet>
 The available system configuration parameters are listed in the table below.
 
 | Parameter | Valid values | Description | Comment |
+| --------- | ------------ | ----------- | ------- |
 | **name** | Any | The name used to identify the server. | |
 | **listen** | Valid IP address | The interfaces the server will listen on for LoRa messages. To listen on all available interfaces, specify **0.0.0.0** | |
 
