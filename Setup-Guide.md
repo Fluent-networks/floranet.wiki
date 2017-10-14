@@ -383,8 +383,12 @@ The parameters associated with these application interfaces are shown below.
 | **id** | Integer | Uniquely identifies the interface |  |
 | **type** | Azure | Identifies the interface type |  |
 | **name** | Alphanumeric string | Interface name |  |
-| **protocol** | **HTTPS** | Protocol used for the interface | |
-| **iothost** | Host name | Azure IoT hub host name. | Typically _iothostname_.axure-devices.net |
+| **protocol** | **HTTPS** | Protocol used for the interface | Only HTTPS is supported. |
+| **iothost** | Alphanumeric string | Azure IoT hub host name. | Typically _iothubname_.azure-devices.net  where _iothubname_ is the IoT Hub name property. |
+| **keyname** | Alphanumeric string | Azure IoT shared access policy name | Defined by the IoT Hub's shared access policy |
+| **keyvalue** | Alphanumeric string | Azure IoT shared access policy primary key | Defined by the IoT Hub's shared access policy |
+
+
 
 
 
