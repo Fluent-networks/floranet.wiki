@@ -322,8 +322,8 @@ floranet> app add 0a0a.0b0b.0c0c.0d0d name=Test appkey=0937.c721.8c66.0b42 appno
 ```
 floranet> app show all
 Application   AppEUI                  Domain         Fport Interface 
-Test          0a0a.0b0b.0c0c.0d0d     -           15    -         
-Test          0a0b.0c0d.0a0b.0c0d     fluentnetworks 15    1   
+Test          0a0a.0b0b.0c0c.0d0d     -              22    -         
+Test          0a0b.0c0d.0a0b.0c0d     fluentnetworks 15    1    
 ```
 
 * Show the newly created application.
