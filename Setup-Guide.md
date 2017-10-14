@@ -132,7 +132,7 @@ The first time that floranet is started, it will create a factory default config
 $ floranet -c database.cfg -f
 2017-10-14T15:27:12+1000 [Floranet#info] Starting up
 2017-10-14T15:27:12+1000 [Floranet#info] Reading database configuration from ../config/database.cfg
-**2017-10-14T15:27:12+1000 [Floranet#info] No system configuration found. Loading factory defaults**
+2017-10-14T15:27:12+1000 [Floranet#info] No system configuration found. Loading factory defaults
 2017-10-14T15:27:12+1000 [Floranet#info] Initialising the server
 2017-10-14T15:27:12+1000 [Floranet#info] Starting the server
 2017-10-14T15:27:12+1000 [Floranet#info] Starting the web server
