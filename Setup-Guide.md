@@ -255,6 +255,41 @@ floranet>
 ```
 
 Set the network ID to 0x010218
+```
+floranet> system set netid=010218
+floranet> 
+```
+
+Set the OTAA start and end addresses to match the netid above.
+```
+floranet> system set otaastart=0c00.0001 otaaend=0c0f.ffff
+floranet> 
+```
+
+Turn macqueuing on, and set the queue to ten minutes.
+```
+floranet> system set macqueueing=yes macqueuelimit=600
+floranet> 
+```
+
+Show the system configuration.
+floranet> system show
+System: floranet at localhost:8000
+          Network interface: 0.0.0.0
+          LoraWAN port: 1700
+          Web server port: 8000
+          Frequency band: AU915
+          Network ID: 0x01.02.18
+          OTAA Address Range: 0x0c00.0001 - 0x0c0f.ffff
+          ADR enabled: Yes
+          ADR margin: 0.0 dB
+          ADR cycle time: 9000 s
+          ADR message time: 10 s
+          Relaxed frame count: Yes
+          MAC queueing: Yes
+          MAC queue limit: 600 s
+floranet> 
+```
 
 
 
