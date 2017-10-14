@@ -229,10 +229,15 @@ floranet>
 
 The available system configuration parameters are listed in the table below.
 
-| Parameter | Valid values | Description | Comment |
+| Parameter | Values | Description | Comment |
 | --------- | ------------ | ----------- | ------- |
-| **name** | Any | The name used to identify the server. | |
-| **listen** | Valid IP address | The interfaces the server will listen on for LoRa messages. To listen on all available interfaces, specify **0.0.0.0** | |
+| **name** | Any | The name used to identify the server. | Default is **floranet** |
+| **listen** | Valid IP address | The interfaces the server will listen on for LoRa messages. To listen on all available interfaces, specify **0.0.0.0** | Default is **0.0.0.0** |
+| **port** | Integer (0 to 65535) | The LoRaWAN UDP port to listen for LoRaWAN messages on. | Default is **1700** |
+| **webport** | Integer (0 to 65535) | The management port that the server will listen on for REST requests. | Default is **8000**. Note if this port is changed, you need to restart **floracmd** with the new setting. |
+| **apitoken** | Alphanumeric string | The API token used for connecting to the server via **floracmd** | Note if this is changed, you need to restart **floracmd** with the new token string. |
+| **freqband ** | **US915** || **AU915** || **EU868 | The LoRa frequency band being used. Floranet currently supports the US, Australian and EU bands. | Default is **US915** |
+
 
 
 
