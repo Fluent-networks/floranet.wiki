@@ -362,6 +362,8 @@ floranet> app delete 0a0a.0b0b.0c0c.0d0d
 
 Floranet uses the concept of Application Interfaces in order to define how the network server delivered data received from devices to an upstream application server, and how messages received from an application server are delivered to devices.
 
+The **interface** command is used to create, modify and delete application interfaces.
+
 Currently, Floranet supports two types of application interfaces:
 * Reflector: A generic application interface only useful for testing. This interface simply takes the received data from the network server, and sends it back to the device that it was received from.
 * Azure: Used to communicate with Microsoft's Azure IoT platform. Currently, Floranet only supports the  Azure HTTPS protocol to send time-series telemetry and alerts from devices, and to receive Azure IoT cloud-to-device messages.
@@ -387,6 +389,30 @@ The parameters associated with these application interfaces are shown below.
 | **iothost** | Alphanumeric string | Azure IoT hub host name. | Typically _iothubname_.azure-devices.net  where _iothubname_ is the IoT Hub name property. |
 | **keyname** | Alphanumeric string | Azure IoT shared access policy name | Defined by the IoT Hub's shared access policy |
 | **keyvalue** | Alphanumeric string | Azure IoT shared access policy primary key | Defined by the IoT Hub's shared access policy |
+| **pollinterval** | Integer **1** to **65536** | Azure IoT HTTPS polling interval | For the HTTPS protocol, Azure IOT requires us to poll the IoT Hub for cloud-to-device messages. Under current guidelines, each device should poll for messages every 25 minutes or more. |
+
+**Examples**
+
+* Create a new Reflector application interface and show all interfaces.
+```
+floranet> interface add reflector name="Test Interface"
+floranet> interface show all
+ID  Name                    Type           
+  1 Test Interface          Reflector 
+```
+
+* Assign the new interface to an application.
+```
+floranet> app set 0a0b.0c0d.0a0b.0c0d app_interface=1
+Application EUI: 0a0b.0c0d.0a0b.0c0d
+          name: Test
+          domain: fluentnetworks.com.au
+          fport: 15
+          interface: 1
+          Properties:
+```
+
+* Create a new Azure interface.
 
 
 
