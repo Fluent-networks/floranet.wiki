@@ -3,7 +3,7 @@
 
 [Installation](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#installation)
 
-[Starting the Server](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#starting-the-server)
+[Configuration](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#configuration)
 
 [[Examples]]
 
