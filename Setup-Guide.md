@@ -144,7 +144,7 @@ $ floracmd -s [server:port] -t [token] [command]
 
 The parameters are:
 * ``-s [server]``: Connect to the floranet server listening at __server__:__port__. If omitted the default ``localhost:8000`` will be used.
-* ``-t` [token]``: Set the security token for connection to the server.
+* ``-t [token]``: Set the security token for connection to the server.
 * ``[command]``: Command to be issued to the server. 
 
 Note:
