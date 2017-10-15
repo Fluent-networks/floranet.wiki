@@ -1,1 +1,1 @@
-Copyright &copy; Fluent Networks, 2017.
+<sub>Copyright &copy; Fluent Networks, 2017.</sub>
