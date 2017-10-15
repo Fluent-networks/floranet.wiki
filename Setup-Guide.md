@@ -453,9 +453,9 @@ Application properties are an optional method that allow devices to efficiently 
 
 An example serves to illustrate the use of application properties. Assume we have devices are required to transmit a temperature measurement to an Azure application. An example Floranet to Azure (device-to-cloud) JSON encoded message payload message might look like:
 ```
-{ Temperature: 42.4620 }
+{ "Temperature": 42.4620 }
 ```
-Assuming the device is operating in the US915 LoRaWAN band at DR0, the maximum payload is 11 bytes. Assuming simple ASCII encoding, the message above cannot be accommodated in one message, as it requires 24 bytes.
+Assuming the device is operating in the US915 LoRaWAN band at DR0, the maximum LoRaWAN MAC message payload length is 11 bytes, and the data above cannot be accommodated in one message.
 
 Application properties serve to map LoRa message data to application interface messages. An application property has the following parameters.
 
@@ -465,7 +465,7 @@ Application properties serve to map LoRa message data to application interface m
 | **name** | Alphanumeric string | Property name |  |
 | **type** | Alphanumeric string | Data type | Allowable data types are defined by Python's [struct](https://docs.python.org/2/library/struct.html) standard library module. |
 
-In the example above, we may define an application property using port 21 with a name of **Temperature** and data type **float**. In this case, the device sends a 4-byte binary value using LoRaWAN port 21, and the message is sent upstream in the correct format.
+In the example above, we can define an application property using port 21 with a name of **Temperature** and data type **float**. In this case, the device sends a 4-byte binary value on LoRaWAN port 21, and the message is sent upstream in the correct format.
 
 To add, modify and delete application properties, use the **property** command, with the appeui as the first argument.
 
@@ -503,13 +503,13 @@ By policy, Floranet will not process any message from a gateway unless it has be
 2017-10-15T09:45:27+1000 [Floranet#error] Gateway message from unknown gateway 192.168.1.125
 ```
 
-The **gateway** command is used to create, modify and delete gateways.
+To add, modify and delete application properties, use the **gateway** command, with the gateway's IP address as the first argument.
 
 Gateway parameters are listed in the table below.
 
 | Parameter | Values | Description | Comment |
 | --------- | ------------ | ----------- | ------- |
-| **address** | IP address | The IP address of the gateway. | This must be a fixed address and able to receive UDP messages from the server on the required ports.  |
+| **address** | IP address | The IP address of the gateway. | This must be a unique, fixed address and able to receive UDP messages from the server on the required ports.  |
 | **name** | Alphanumeric string | Name to identify the gateway. |  |
 | **eui** | 16 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Gateway identifier. |  |
 | **power** | Integer **0** to **30** | Power in dBm used for downstream messages transmitted by this gateway. |  |
@@ -532,6 +532,7 @@ floranet> gateway modify 192.168.1.125 power=20
 floranet> gateway delete 192.168.1.125
 ```
 
+## Devices
 
  
 
