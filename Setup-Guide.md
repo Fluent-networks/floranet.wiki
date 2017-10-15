@@ -565,9 +565,11 @@ Note that if a device is activated over-the-air (OTAA), the devaddr that is assi
 **Examples**
 
 In the examples below, the system configuration is:
-* Netid is 0x010203
-* OTAA range is  0x0600.0001 - 0x060f.ffff
-* Required application EUI is 0x0a0b.0c0d.0a0b.0c0d
+| Parameter | Value |
+| --------- | ----- |
+| Netid | 0x010203 |
+| OTAA range | 0x0600.0001 - 0x060f.ffff |
+| Application EUI | 0x0a0b.0c0d.0a0b.0c0d |
 
 * Add a ABP device, deveui is **0f0e.0e0d.0000.0003**, assign devaddr **0600.0002**
 ```
