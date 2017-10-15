@@ -1,6 +1,6 @@
-Welcome to Floranet, an open-source LoRa™ Network Server. In a LoRaWAN network, the Network Server (NS) is a central element that communicates to end-devices via gateways. The gateways act as  bridges between a LoRa™ wireless network and an enterprise IP network. 
+Welcome to Floranet, an open-source LoRaWAN™ Network Server. In a LoRaWAN network, the Network Server (NS) is a central element that communicates to end-devices via gateways. The gateways provide an interface between a LoRa™ wireless network and an enterprise IP network. 
 
-This wiki provides user documentation for installation, configuration and management of Floranet. If you are new to LoRa™ technology, the LoRa Overview is a good place to start.
+This wiki provides user documentation for installation, configuration and management of Floranet. If you are new to LoRaWAN™ technology, the LoRaWAN Overview is a good place to start.
 
 ## Quick Navigation
 
