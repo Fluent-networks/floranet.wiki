@@ -544,9 +544,7 @@ By policy, Floranet will ignore messages from a device unless it has been explic
 
 To add, modify and delete application properties, use the **device** command, with the device's deveui parameter as the first argument.
 
-Device parameters are listed in the table below. Note that the required parameters are different, depending on whether the device is activated by personalisation (ABP) or over the air (OTAA):
-* ABP devices require a devaddr, nwkskey and appskey
-* OTAA devices require 
+Device parameters are listed in the table below. Note that the required parameters are different, depending on whether the device is activated by personalisation (ABP) or over the air (OTAA). ABP devices require the additional devaddr, nwkskey and appskey parameters.
 
 | Parameter | Values | Description | Comment |
 | --------- | ------------ | ----------- | ------- |
@@ -555,9 +553,12 @@ Device parameters are listed in the table below. Note that the required paramete
 | **appeui** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f)| The associated application EUI. |  |
 | **otaa** | **yes** or **no** | If yes, device is OTAA. If no, device is ABP. |   |
 | **enabled** | **yes** or **no** | Enables or disables the device. |  |
-| **devaddr** | 4 octet hex **nnnn.nnnn** (n = 0 to f) | Network devaddr. | Required for ABP. |
-| **appskey** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Application secret key. | Required for ABP. |
-| **nwkskey** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Network secret key. | Required for ABP. |
+| **devaddr** | 4 octet hex **nnnn.nnnn** (n = 0 to f) | Network devaddr. | Required for ABP devices. |
+| **appskey** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Application secret key. | Required for ABP devices. |
+| **nwkskey** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Network secret key. | Required for ABP devices. |
+| **appname** | Alphanumeric string | An alternative name that identifies this device to the upstream application server. | Optional.  |
+| **latitude** | Floating point number | Device latitude in degrees (positive for N and E, negative for S and W) | Optional |
+| **longitude** | Floating point number | Device longitude in degrees (positive for N and E, negative for S and W) | Optional |
 
 Note that if a device is activated over-the-air (OTAA), the devaddr that is assigned is defined by the server's OTAA address range, as discussed in the **System** configuration section above. If the device is activated by personalisation, it must be assigned a fixed devaddr, compliant with the server's **netid** parameter.
 
@@ -568,8 +569,101 @@ In the examples below, the system configuration is:
 * OTAA range is  0x0600.0001 - 0x060f.ffff
 * Required application EUI is 0x0a0b.0c0d.0a0b.0c0d
 
-* Add a ABP device
+* Add a ABP device, deveui is **0f0e.0e0d.0000.0003**, assign devaddr **0600.0002**
 ```
+floranet> device add 0f0e.0e0d.0000.0003 name=abp_device_01 otaa=no appeui=0a0b.0c0d.0a0b.0c0d devaddr=0600.0002 appskey=85b0.10b6.51c8.34d3 nwkskey=9e58.3c0b.4b64.789a enabled=yes
+Error: Device devaddr 0600.0002 is within configured OTAA address range
+```
+Note we have attempted to assign a devaddr within the OTAA range. Let's change the address to be outside the range.
+```
+floranet> device add 0f0e.0e0d.0000.0003 name=abp_device_01 otaa=no appeui=0a0b.0c0d.0a0b.0c0d devaddr=0610.0002 appskey=85b0.10b6.51c8.34d3 nwkskey=9e58.3c0b.4b64.789a enabled=yes
+floranet> device show 0f0e.0e0d.0000.0003 
+Device EUI: 0f0e.0e0d.0000.0003
+          device address 0610.0002 nwkID 0x3 enabled
+          name: abp_device_01
+          application EUI: 0a0b.0c0d.0a0b.0c0d
+          activation: Personalization (ABP)
+          appname: N/A
+          latitude: N/A
+          longitude: N/A
+          appskey: 85b0.10b6.51c8.34d3
+          nwkskey: 9e58.3c0b.4b64.789a
+          data rate: N/A
+          average SNR: N/A
+```
+
+* Add an OTAA device, deveui is **0f0e.0e0d.0000.1234**, with an appname **deviceId001**. 
+```
+floranet> device add 0f0e.0e0d.0000.1234 name=otaa_device_22 otaa=yes appeui=0a0b.0c0d.0a0b.0c0d appname=deviceId001 enabled=yes
+floranet> device show 0f0e.0e0d.0000.1234
+Device EUI: 0f0e.0e0d.0000.1234
+          device address 0000.0000 nwkID 0x0 enabled
+          name: otaa_device_22
+          application EUI: 0a0b.0c0d.0a0b.0c0d
+          activation: Over the air (OTAA)
+          appname: N/A
+          latitude: N/A
+          longitude: N/A
+          data rate: N/A
+          average SNR: N/A
+```
+
+Note that this device's devaddr is currently zero, indicating it has not yet joined the network. Once a OTAA device has joined, it is assigned an address and the data rate and SNR values are shown.
+
+```
+floranet> device show 0f0e.0e0d.0001.0203
+Device EUI: 0f0e.0e0d.0001.0203
+          device address 0600.0001 nwkID 0x3 enabled
+          name: ota_device_1
+          application EUI: 0a0b.0c0d.0a0b.0c0d
+          activation: Over the air (OTAA)
+          appname: N/A
+          latitude: N/A
+          longitude: N/A
+          data rate: SF10BW125
+          average SNR: 9.17 dBm
+```
+
+When a device configured for OTAA joins, the log message will look similar to that shown below.
+```
+2017-10-15T11:48:04+1000 [Floranet#info] Successful Join request from DevEUI 0f0e.0e0d.0001.0203 for AppEUI 0a0b.0c0d.0a0b.0c0d | Assigned address 0600.0001
+2017-10-15T11:48:04+1000 [Floranet#info] Sending join response for devaddr 0600.0001
+```
+
+If the device is using ADR, in time the network server will request an adjustment to its data rate, assuming the received SNR allows.
+```
+floranet> device show 0f0e.0e0d.0001.0203
+Device EUI: 0f0e.0e0d.0001.0203
+          device address 0600.0001 nwkID 0x3 enabled
+          name: ota_device_1
+          application EUI: 0a0b.0c0d.0a0b.0c0d
+          activation: Over the air (OTAA)
+          appname: N/A
+          latitude: N/A
+          longitude: N/A
+          data rate: SF7BW125
+          average SNR: 9.67 dBm
+```
+
+* Show all devices
+
+This command provides a summary of all devices configured on the server.
+```
+floranet> device show all
+Device         DeviceEUI               DevAddr     Enabled  Act  Average-SNR 
+abp_device_01  0f0e.0e0d.0000.0003     0610.0002   Yes      ABP  N/A         
+abp_device_2   0f0e.0e0d.0000.0002     0610.0001   Yes      ABP  N/A         
+abp_device_1   0f0e.0e0d.0000.0001     0610.0000   Yes      ABP  N/A         
+otaa_device_22 0f0e.0e0d.0000.1234     0000.0000   Yes      OTA  N/A         
+ota_device_1   0f0e.0e0d.0001.0203     0600.0001   Yes      OTA  9.72 dBm  
+```
+
+
+
+
+
+
+
 
 
 
