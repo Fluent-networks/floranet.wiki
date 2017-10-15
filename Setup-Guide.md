@@ -595,6 +595,24 @@ Device EUI: 0f0e.0e0d.0000.0003
           average SNR: N/A
 ```
 
+* Set the device's latitude and longitude
+```
+floranet> device set 0f0e.0e0d.0000.0003 latitude=-33.856159 longitude=151.215256
+floranet> device show 0f0e.0e0d.0000.0003
+Device EUI: 0f0e.0e0d.0000.0003
+          device address 0610.0002 nwkID 0x3 enabled
+          name: abp_device_01
+          application EUI: 0a0b.0c0d.0a0b.0c0d
+          activation: Personalization (ABP)
+          appname: N/A
+          latitude: -33.8562
+          longitude: 151.2153
+          appskey: 85b0.10b6.51c8.34d3
+          nwkskey: 9e58.3c0b.4b64.789a
+          data rate: N/A
+          average SNR: N/A
+```
+
 * Add an OTAA device, deveui is **0f0e.0e0d.0000.1234**, with an appname **deviceId001**. 
 ```
 floranet> device add 0f0e.0e0d.0000.1234 name=otaa_device_22 otaa=yes appeui=0a0b.0c0d.0a0b.0c0d appname=deviceId001 enabled=yes
