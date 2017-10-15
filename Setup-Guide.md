@@ -303,9 +303,9 @@ Application parameters are listed in the table below.
 | --------- | ------------ | ----------- | ------- |
 | **name** | Alphanumeric string | The name used to identify an application. |  |
 | **domain** | Alphanumeric string | Identifies an owning customer domain. |  Optional. |
-| **appeui** | 16 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Unique application identifier. | |
-| **appkey** | 16 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Secret key used for encryption. | |
-| **appnonce** | 3 octet hex *nnn* (n = 0 to f) | Nonce used for join requests. | Random number. |
+| **appeui** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Unique application identifier. | |
+| **appkey** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Secret key used for encryption. | |
+| **appnonce** | 3 octet hex *nnnnnn* (n = 0 to f) | Nonce used for join requests. | Random number. |
 | **fport** | Integer **1** to **223** | LoraWAN port used for messages. |  |
 | **appinterface_id** | Integer | Identifies the Application interface associated with this application | See **Application Interfaces** below. |
 
@@ -315,7 +315,7 @@ Example application configuration commands. Note that the AppEUI parameter must 
 
 * Create a new application.
 ```
-floranet> app add 0a0a.0b0b.0c0c.0d0d name=Test appkey=0937.c721.8c66.0b42 appnonce=3f2 fport=15
+floranet> app add 0a0a.0b0b.0c0c.0d0d name=Test appkey=0937.c721.8c66.0b42 appnonce=ac03f2 fport=15
 ```
 
 * Show all applications.
@@ -496,7 +496,7 @@ Application EUI: 0a0b.0c0d.0a0b.0c0d
 
 ## Gateways
 
-As outlined in the LoRaWAN overview, gateways provide a interface function between a LoRa wireless network and the IP network. Each gateway sends messages from devices to the network server, and delivers messages sent from the network server to connected devices.
+As outlined in the LoRaWAN Overview, gateways provide a interface function between a LoRa wireless network and the IP network. Each gateway sends messages from devices to the network server, and delivers messages sent from the network server to connected devices.
 
 By policy, Floranet will discard messages from a gateway unless it has been explicitly added to the server's configuration. If a gateway is sending messages to Floranet, but has not been added, you will see log messages similar to the following:
 ```
@@ -533,6 +533,49 @@ floranet> gateway delete 192.168.1.125
 ```
 
 ## Devices
+
+As outlined in the LoRaWAN overview, devices are IoT endpoints that send and receive messages over a LoRaWAN wireless network to a network server. Depending on the message type, some messages are processed internally by the network server (e.g. authentication messages), and some are forwarded upstream to an application server.
+
+By policy, Floranet will ignore messages from a device unless it has been explicitly added to the server's configuration and is enabled. If a device is sending messages to Floranet, but has not been added, you will see log messages similar to the following:
+```
+2017-10-15T10:36:45+1000 [Floranet#info] Message from unregistered device 0f0e.0e0d.0001.0203
+```
+
+
+To add, modify and delete application properties, use the **device** command, with the device's deveui parameter as the first argument.
+
+Device parameters are listed in the table below. Note that the required parameters are different, depending on whether the device is activated by personalisation (ABP) or over the air (OTAA):
+* ABP devices require a devaddr, nwkskey and appskey
+* OTAA devices require 
+
+| Parameter | Values | Description | Comment |
+| --------- | ------------ | ----------- | ------- |
+| **deveui** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f)  | Unique device identifier. | |
+| **name** | Alphanumeric string | Name to identify the device. |  |
+| **appeui** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f)| The associated application EUI. |  |
+| **otaa** | **yes** or **no** | If yes, device is OTAA. If no, device is ABP. |   |
+| **enabled** | **yes** or **no** | Enables or disables the device. |  |
+| **devaddr** | 4 octet hex **nnnn.nnnn** (n = 0 to f) | Network devaddr. | Required for ABP. |
+| **appskey** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Application secret key. | Required for ABP. |
+| **nwkskey** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Network secret key. | Required for ABP. |
+
+Note that if a device is activated over-the-air (OTAA), the devaddr that is assigned is defined by the server's OTAA address range, as discussed in the **System** configuration section above. If the device is activated by personalisation, it must be assigned a fixed devaddr, compliant with the server's **netid** parameter.
+
+**Examples**
+
+In the examples below, the system configuration is:
+* Netid is 0x010203
+* OTAA range is  0x0600.0001 - 0x060f.ffff
+* Required application EUI is 0x0a0b.0c0d.0a0b.0c0d
+
+* Add a ABP device
+```
+
+
+
+
+
+
 
 
 
