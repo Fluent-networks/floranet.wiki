@@ -666,9 +666,7 @@ Device EUI: 0f0e.0e0d.0001.0203
           average SNR: 9.67 dBm
 ```
 
-* Show all devices
-
-This command provides a summary of all devices configured on the server.
+* Show all devices. Provides a summary of all devices configured on the server.
 ```
 floranet> device show all
 Device         DeviceEUI               DevAddr     Enabled  Act  Average-SNR 
