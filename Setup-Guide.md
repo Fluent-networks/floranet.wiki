@@ -565,6 +565,7 @@ Note that if a device is activated over-the-air (OTAA), the devaddr that is assi
 **Examples**
 
 In the examples below, the system configuration is:
+
 | Parameter | Value |
 | --------- | ----- |
 | Netid | 0x010203 |
