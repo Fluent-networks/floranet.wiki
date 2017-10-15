@@ -512,7 +512,7 @@ Gateway parameters are listed in the table below.
 | --------- | ------------ | ----------- | ------- |
 | **address** | IP address | The IP address of the gateway. | This must be a unique, fixed address and able to receive UDP messages from the server on the required ports.  |
 | **name** | Alphanumeric string | Name to identify the gateway. |  |
-| **eui** | 16 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Gateway identifier. |  |
+| **eui** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Gateway identifier. |  |
 | **power** | Integer **0** to **30** | Power in dBm used for downstream messages transmitted by this gateway. |  |
 | **enabled** | **yes** or **no** | Enables or disables the gateway. |  |
 
