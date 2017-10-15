@@ -449,15 +449,15 @@ Application EUI: 0a0b.0c0d.0a0b.0c0d
 
 ## Application Properties
 
-Application properties are an optional method that allow devices to efficiently send data values, mapping LoRa message data to upstream application server messages. Application properties use LoRaWAN ports to identify application data as a particular data type, enabling efficient transfer of application data within LoRa's constrained payload size. 
+Application properties are an optional feature that assists devices in efficiently sending data to upstream application servers. Application properties use LoRaWAN ports to mark message data as a particular data type, enabling transfer of application data within LoRa's constrained payload size. 
 
-An example serves to illustrate the use of application properties. Assume we have devices are required to transmit a temperature measurement to an Azure application. An example Floranet to Azure (device-to-cloud) JSON encoded message payload message might look like:
+An example serves to illustrate the use of application properties. Assume we have devices that are required to transmit a temperature measurement to an Azure IoT Hub application. An example Azure device-to-cloud JSON encoded message payload message might look like:
 ```
-{ "Temperature": 42.4620 }
+{ "deviceID": "azuredevice002", "Temperature": 42.4620 }
 ```
 Assuming the device is operating in the US915 LoRaWAN band at DR0, the maximum LoRaWAN MAC message payload length is 11 bytes, and the data above cannot be accommodated in one message.
 
-Application properties serve to map LoRa message data to application interface messages. An application property has the following parameters.
+An application property has the following parameters.
 
 | Parameter | Values | Description | Comment |
 | --------- | ------------ | ----------- | ------- |
@@ -465,9 +465,9 @@ Application properties serve to map LoRa message data to application interface m
 | **name** | Alphanumeric string | Property name |  |
 | **type** | Alphanumeric string | Data type | Allowable data types are defined by Python's [struct](https://docs.python.org/2/library/struct.html) standard library module. |
 
-In the example above, we can define an application property using port 21 with a name of **Temperature** and data type **float**. In this case, the device sends a 4-byte binary value on LoRaWAN port 21, and the message is sent upstream in the correct format.
+In the example above, we can define an application property using port 21 with a name of **Temperature** and data type **float**. In this case, the device sends a 4-byte binary value on LoRaWAN port 21, and Floranet reformats the message to be sent upstream.
 
-To add, modify and delete application properties, use the **property** command, with the appeui as the first argument.
+To add, modify and delete application properties, use the **property** command, with the application's appeui parameter as the first argument.
 
 **Examples**
 
@@ -481,7 +481,7 @@ floranet> property add 0a0b.0c0d.0a0b.0c0d name=Temperature type=float port=21
 floranet> property add 0a0b.0c0d.0a0b.0c0d name=Serial type=int port=22
 ```
 
-Show the application and verify the properies are added.
+Show the application and verify the properties are added.
 ```
 floranet> app show 0a0b.0c0d.0a0b.0c0d
 Application EUI: 0a0b.0c0d.0a0b.0c0d
@@ -496,9 +496,9 @@ Application EUI: 0a0b.0c0d.0a0b.0c0d
 
 ## Gateways
 
-As outlined in the LoRaWAN overview, gateways provide a interface function between a LoRa wireless network and the IP network. Each gateway sends device messages encapsulated in UDP packets to the network server, and delivers messages sent from the network server to connected devices.
+As outlined in the LoRaWAN overview, gateways provide a interface function between a LoRa wireless network and the IP network. Each gateway sends messages from devices to the network server, and delivers messages sent from the network server to connected devices.
 
-By policy, Floranet will not process any message from a gateway unless it has been explicitly added to the server's configuration. If a gateway is sending messages to Floranet, but has not been added, you will see log messages similar to the following:
+By policy, Floranet will discard messages from a gateway unless it has been explicitly added to the server's configuration. If a gateway is sending messages to Floranet, but has not been added, you will see log messages similar to the following:
 ```
 2017-10-15T09:45:27+1000 [Floranet#error] Gateway message from unknown gateway 192.168.1.125
 ```
@@ -534,7 +534,7 @@ floranet> gateway delete 192.168.1.125
 
 ## Devices
 
- 
+
 
 
 
