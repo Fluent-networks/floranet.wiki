@@ -15,5 +15,6 @@
 
 [Gateways](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#gateways)
 
+[Devices](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#devices)
 
 
