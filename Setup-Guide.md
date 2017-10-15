@@ -494,6 +494,43 @@ Application EUI: 0a0b.0c0d.0a0b.0c0d
             22  Serial:int
 ```
 
+## Gateways
+
+As outlined in the LoRaWAN overview, gateways provide a interface function between a LoRa wireless network and the IP network. Each gateway sends device messages encapsulated in UDP packets to the network server, and delivers messages sent from the network server to connected devices.
+
+By policy, Floranet will not process any message from a gateway unless it has been explicitly added to the server's configuration. If a gateway is sending messages to Floranet, but has not been added, you will see log messages similar to the following:
+```
+2017-10-15T09:45:27+1000 [Floranet#error] Gateway message from unknown gateway 192.168.1.125
+```
+
+The **gateway** command is used to create, modify and delete gateways.
+
+Gateway parameters are listed in the table below.
+
+| Parameter | Values | Description | Comment |
+| --------- | ------------ | ----------- | ------- |
+| **address** | IP address | The IP address of the gateway. | This must be a fixed address and able to receive UDP messages from the server on the required ports.  |
+| **name** | Alphanumeric string | Name to identify the gateway. |  |
+| **eui** | 16 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f) | Gateway identifier. |  |
+| **power** | Integer **0** to **30** | Power in dBm used for downstream messages transmitted by this gateway. |  |
+| **enabled** | **yes** or **no** | Enables or disables the gateway. |  |
+
+**Examples**
+
+* Add a gateway with address **192.168.1.125** and EUI **0080.0000.b1af.0000**
+```
+floranet> gateway add 192.168.1.125 eui=0080.0000.b1af.0000 power=26 enabled=yes name="test"
+```
+
+* Change the gateway's power output to 20 dBm
+```
+floranet> gateway modify 192.168.1.125 power=20
+```
+
+* Remove the gateway
+```
+floranet> gateway delete 192.168.1.125
+```
 
 
  
