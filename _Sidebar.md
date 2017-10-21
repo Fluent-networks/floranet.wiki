@@ -1,4 +1,4 @@
-[LoRaWAN Overview](https://github.com/Fluent-networks/floranet/wiki/LoRa-Overview)
+[LoRaWAN Overview](https://github.com/Fluent-networks/floranet/wiki/LoRaWAN-Overview)
 
 [Setup Guide](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide)
 
