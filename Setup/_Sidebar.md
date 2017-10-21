@@ -1,5 +1,5 @@
 ### Setup Guide
-[Prerequisites!](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#prerequisites)
+[Prerequisites](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#prerequisites)
 
 [Installation](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide#installation)
 

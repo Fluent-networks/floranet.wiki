@@ -270,25 +270,25 @@ floranet> system set freqband=AU915
 ```
 
 * Set the network ID to 0x010218
-* 
+
 ```
 floranet> system set netid=010218
 ```
 
 * Set the OTAA start and end addresses to match the netid above.
-* 
+
 ```
 floranet> system set otaastart=0c00.0001 otaaend=0c0f.ffff
 ```
 
 * Turn macqueuing on, and set the queue to ten minutes.
-* 
+
 ```
 floranet> system set macqueueing=yes macqueuelimit=600
 ```
 
 * Show the system configuration.
-* 
+
 ```
 floranet> system show
 System: floranet at localhost:8000
