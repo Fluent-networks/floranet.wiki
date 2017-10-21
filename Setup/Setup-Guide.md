@@ -1,4 +1,6 @@
-[Home](https://github.com/Fluent-networks/floranet/wiki) > [Setup Guide](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide)
+[Home](https://github.com/Fluent-networks/floranet/wiki) > Setup Guide
+
+___
 
 This Setup Guide provides guidance on system requirements, installation and configuration of Floranet. 
 
