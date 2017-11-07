@@ -5,7 +5,7 @@ This Setup Guide provides guidance on system requirements, installation and conf
 Note Floranet is supported on MacOS 10.13 and Ubuntu Linux 16.04. Other operating systems may be used, provided the prerequisite software is available and configured.
 
 ## Prerequisites
-Floranet requires the following prerequisties:
+Floranet requires the following prerequisites:
 * PostgreSQL 9.3+
 * Python 2.7
 * Libpq-dev
@@ -103,7 +103,7 @@ $ sudo python setup.py install
 
 ### Database Migration
 
-To create the required database tables, first edit the file ```config/database.cfg```. This file is read by the alembic migration tool to obtain the PostgreSQL host, database, username and password parameters. The file below shows an example with the parameters as per the Prerequities section above.
+To create the required database tables, first edit the file ```config/database.cfg```. This file is read by the alembic migration tool to obtain the PostgreSQL host, database, username and password parameters. The file below shows an example with the parameters as per the Prerequisites section above.
 
 ```
 # Database connection parameters
@@ -132,7 +132,7 @@ $ floranet -c [config] -f -l [logfile] -d
 The parameters are:
 
 * ``-c [config]``: Use database configuration file _config_. If omitted, the default ```database.cfg``` will be used.
-* ```-f```: Log in foregound to stdout. If this is set, the log file parameter is ignored.
+* ```-f```: Log in foreground to stdout. If this is set, the log file parameter is ignored.
 * ```-l [logfile]```: Log to _logfile_. By default, floranet will log to ```/tmp/floranet.log```.
 * ```-d```: Enable debug mode. The log will include detailed debug information.
 
@@ -250,7 +250,7 @@ The available system parameters are listed in the table below.
 | **port** | Integer **0** to **65535** | The LoRaWAN UDP port for messages from gateways. | Default is **1700** |
 | **webport** | Integer **0** to **65535** | The port that the built-in web server will listen on for REST requests. | Default is **8000**. Note if this port is changed, you need to restart **floracmd** with the new setting. |
 | **apitoken** | Alphanumeric string | The API token used to authenticate floracmd to the server. | Note if this is changed, you need to restart **floracmd** with the new token string. |
-| **freqband** | **US915** &#124; **AU915** &#124; **EU868** | The LoRa frequency band being used. | Floranet currently supports the US (**US915**), Australian (**AU915**) and Eurpoean (**EU868**) bands. Default is **US915** |
+| **freqband** | **US915** &#124; **AU915** &#124; **EU868** | The LoRa frequency band being used. | Floranet currently supports the US (**US915**), Australian (**AU915**) and European (**EU868**) bands. Default is **US915** |
 | **netid** | 3 octet hex **nnnnnn** (n = 0 to f) | Identifies a LoRa network. Note that the 7 LSB of the NetID must match the 7 MSB of devices' devaddr. | Default is **010203** (Local: Experimental nodes). |
 | **duplicateperiod** | Integer **0** to **60** | The time in seconds that the server will cache messages in order to remove duplicates received from different gateways. | Default is **10** seconds. To disable de-duplication, set to **0**. |
 | **fcrelaxed** | **yes** &#124; **no** | Whether the server will accept a reset of a device's frame count to zero. | Caters for devices that restart and cannot persistently store their previous frame count value. Default is **yes** |
@@ -310,7 +310,7 @@ floranet>
 
 ## Applications
 
-Applications represent groupings of devices that are associated with an upstream application server, and share a common security context for joining the LoRaWAN network. Applications are uniquely identifed within a network server by an AppEUI parameter, and devices associated with that application must have prior knowledge of parameters required for authentication and message transfer.
+Applications represent groupings of devices that are associated with an upstream application server, and share a common security context for joining the LoRaWAN network. Applications are uniquely identified within a network server by an AppEUI parameter, and devices associated with that application must have prior knowledge of parameters required for authentication and message transfer.
 
 Floranet associates devices with applications using the AppEUI, and implements a concept known as application interfaces, as a property of an application, to define how messages are exchanged with an upstream application server. Note that multiple applications may be associated with a single application interface.
 
@@ -385,7 +385,7 @@ floranet> app delete 0a0a.0b0b.0c0c.0d0d
 
 ## Application Interfaces
 
-Floranet uses the concept of Application Interfaces in order to define how application data is exchanegd betweendevices and an upstream application server. Application Interfaces (or interfaces for short) provide a proxy function between LoRaWAN networks and upstream IoT application server platforms.
+Floranet uses the concept of Application Interfaces in order to define how application data is exchanged between devices and an upstream application server. Application Interfaces (or interfaces for short) provide a proxy function between LoRaWAN networks and upstream IoT application server platforms.
 
 The **interface** command is used to create, display, modify and delete application interfaces. 
 
@@ -481,7 +481,7 @@ Application EUI: 0a0b.0c0d.0a0b.0c0d
 
 ## Application Properties
 
-Application properties are an optional feature that assists devices in efficiently sending data to upstream application servers. Application properties use LoRaWAN ports to mark message data as a particular data type, enabling application data to be translated to upstream applicaiton server data formats while meeting LoRaWAN constrained message payload size. 
+Application properties are an optional feature that assists devices in efficiently sending data to upstream application servers. Application properties use LoRaWAN ports to mark message data as a particular data type, enabling application data to be translated to upstream application server data formats while meeting LoRaWAN constrained message payload size. 
 
 An example serves to illustrate the use of application properties. Assume we have devices that are required to transmit a temperature measurement to an Azure IoT Hub application. An example Azure device-to-cloud JSON encoded message payload message might look like:
 
@@ -576,7 +576,7 @@ floranet> gateway delete 192.168.1.125
 
 Devices are IoT endpoints that send and receive LoRa messages over a LoRaWAN network to a network server. Some messages are processed internally by the network server (e.g. authentication messages), and some are forwarded upstream to an application server.
 
-By policy, Floranet will ignore messages from a device unless it has been explicitly regsitered with the server's configuration, and is enabled. If a device is sending messages to Floranet, but has not been added, you will see log messages similar to the following:
+By policy, Floranet will ignore messages from a device unless it has been explicitly registered with the server's configuration, and is enabled. If a device is sending messages to Floranet, but has not been added, you will see log messages similar to the following:
 
 ```
 2017-10-15T10:36:45+1000 [Floranet#info] Message from unregistered device 0f0e.0e0d.0001.0203
