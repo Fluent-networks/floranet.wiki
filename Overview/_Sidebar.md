@@ -1,4 +1,5 @@
-### Setup Guide
+### LoRaWAN Overview
+
 [LoRaWAN](https://github.com/Fluent-networks/floranet/wiki/Overview#lorawan)
 
 [Architecture](https://github.com/Fluent-networks/floranet/wiki/Overview#architecture)
