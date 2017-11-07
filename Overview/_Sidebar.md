@@ -1,15 +1,15 @@
 ### LoRaWAN Overview
 
-[LoRaWAN](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overviewlorawan)
+[LoRaWAN](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#lorawan)
 
-[Architecture](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overviewarchitecture)
+[Architecture](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#architecture)
 
-[LoRa Devices](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overviewlora-devices)
+[LoRa Devices](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#lora-devices)
 
-[LoRa Gateways](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overviewlora-devices)
+[LoRa Gateways](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#lora-devices)
 
-[Network Server](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overviewnetwork-server)
+[Network Server](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#network-server)
 
-[Application Interfaces](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overviewapplication-servers)
+[Application Interfaces](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#application-servers)
 
 
