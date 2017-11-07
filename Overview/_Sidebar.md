@@ -6,10 +6,10 @@
 
 [LoRa Devices](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#lora-devices)
 
-[LoRa Gateways](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#lora-devices)
+[LoRa Gateways](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#lora-gateways)
 
 [Network Server](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#network-server)
 
-[Application Interfaces](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#application-servers)
+[Application Servers](https://github.com/Fluent-networks/floranet/wiki/Lorawan-Overview#application-servers)
 
 
