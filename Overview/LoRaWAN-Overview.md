@@ -1,28 +1,20 @@
 [Home](https://github.com/Fluent-networks/floranet/wiki) > LoRaWAN Overview
 
 
-## Introduction
-
-
 This section provides a high level overview of LoRaWAN networks, focussing on the component network elements and architecture of an IoT network solution.
 
-For further information regarding LoRaWAN, the following references may be helpful:
-
-
-# Low Power Wide Area Networks
+## LoRaWAN
 
 LoRaWAN is one type of Low Power WAN (LPWAN). LPWANs are wireless wide area networks designed to allow long-range communications at a low bit rates, with the aim of enabling end devices to operate for extended periods of time (years) using battery power. 
 
 In general, a LPWAN connects devices - typically low power embedded systems or microcontrollers - that are equipped with a wireless network interface. These devices communicate via wireless protocols to a fixed, powered gateway, which in tern connects to an IP internetwork, or the Internet.
-
-# LoRaWAN
 
 LoRaWAN is a LPWAN technology standard developed and maintained by the LoRa Alliance, an industry-based association consisting of telecommunication companies, manufacturers, system integrators and others. The technology platform can be segmented into two broad components:
 
 * LoRa: the proprietary radio modulation technology used by LoRaWAN for wireless communication between devices and gateways.
 * LoRaWAN: a media access control (MAC) layer protocol for transferring management and application messages between a Network Server and Application Server, respectively.
 
-## Network Architecture
+## Architecture
 
 The diagram below shows the end-to-end architecture of a LoRaWAN IoT network. 
 
@@ -133,7 +125,7 @@ As illustrated in the network architecture, duplicated messages can be received 
 
 Devices will utilise the _fport_ parameter within LoRaWAN messages to distinguish MAC control messages from application messages. When sending a control message, fport will be set to zero.
 
-### Upstream Application Servers
+## Application Servers
 
 Ultimately, the aim of any IoT network implementation is to enable the exchange of messages from sensor or actuation devices and the corresponding IoT application. There is a wide range of IoT platforms that can be utilised, including large cloud providers, device management and connectivity platforms, and industry-specific solutions.
 
@@ -147,6 +139,8 @@ Some fo the more popular cloud-based platforms include:
 
 Each platform defines the relevant protocols, message semantics and APIs to enable authentication and communication of device message data, upstream and downstream. In order to support a specific platform the network server must provide the relevant interfaces to enable mediation between devices and its applicaiton platform instance.
 
+
+## References
 
 
 
