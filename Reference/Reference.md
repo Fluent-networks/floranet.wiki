@@ -167,6 +167,8 @@ Once compiled, the project binary is installed to the MDot device's flash storag
 
 The single gateway used is connected to a wired Ethernet port on the same LAN as FLoranet server. For the Mulitech Conduit, it is necessary to change the system to operate as a Basic Packet Forwarder. Instructions for doing this:
 
+[Conduit AEP: Convert to Basic Packet Forwarder](!http://www.multitech.net/developer/software/lora/aep-lora-packet-forwarder/)
+
 * [Conduit AEP: Convert to Basic Packet Forwarder](!http://www.multitech.net/developer/software/lora/aep-lora-packet-forwarder/)
 * [Conduit mLinux: Convert to Basic Packet Forwarder](!http://www.multitech.net/developer/software/lora/conduit-mlinux-convert-to-basic-packet-forwarder/)
 
