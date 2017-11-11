@@ -590,6 +590,7 @@ Device parameters are listed in the table below. Note that the required paramete
 | --------- | ------------ | ----------- | ------- |
 | **deveui** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f)  | Unique device identifier. | |
 | **name** | Alphanumeric string | Name to identify the device. |  |
+| **class** | **A** or **C** | LoRaWAN device class. | Class B is not supported. |
 | **appeui** | 8 octet hex **nnnn.nnnn.nnnn.nnnn** (n = 0 to f)| The associated application EUI. |  |
 | **otaa** | **yes** or **no** | If yes, device is OTAA. If no, device is ABP. |   |
 | **enabled** | **yes** or **no** | Enables or disables the device. |  |
@@ -612,10 +613,10 @@ In the examples below, the system configuration is:
 | OTAA range | **0600.0001** - **0x060f.ffff** |
 | Application EUI | **0a0b.0c0d.0a0b.0c0d** |
 
-* Add a ABP device, deveui is **0f0e.0e0d.0000.0003**, assign devaddr **0600.0002**.
+* Add a ABP device, Class C. deveui is **0f0e.0e0d.0000.0003**, assign devaddr **0600.0002**.
 
 ```
-floranet> device add 0f0e.0e0d.0000.0003 name=abp_device_01 otaa=no appeui=0a0b.0c0d.0a0b.0c0d devaddr=0600.0002 appskey=85b0.10b6.51c8.34d3 nwkskey=9e58.3c0b.4b64.789a enabled=yes
+floranet> device add 0f0e.0e0d.0000.0003 name=abp_device_01 class=C otaa=no appeui=0a0b.0c0d.0a0b.0c0d devaddr=0600.0002 appskey=85b0.10b6.51c8.34d3.65a2.8622.80c2.7761 nwkskey=9e58.3c0b.4b64.789a.882a.671f.9bc6.220c enabled=yes
 Error: Device devaddr 0600.0002 is within configured OTAA address range
 ```
 
@@ -623,7 +624,7 @@ Note we have attempted to assign the device's devaddr within the OTAA range. Let
 
 
 ```
-floranet> device add 0f0e.0e0d.0000.0003 name=abp_device_01 otaa=no appeui=0a0b.0c0d.0a0b.0c0d devaddr=0610.0002 appskey=85b0.10b6.51c8.34d3 nwkskey=9e58.3c0b.4b64.789a enabled=yes
+floranet> device add 0f0e.0e0d.0000.0003 name=abp_device_01 class=C otaa=no appeui=0a0b.0c0d.0a0b.0c0d devaddr=0610.0002 appskey=85b0.10b6.51c8.34d3.65a2.8622.80c2.7761 nwkskey=9e58.3c0b.4b64.789a.882a.671f.9bc6.220c enabled=yes
 floranet> device show 0f0e.0e0d.0000.0003 
 Device EUI: 0f0e.0e0d.0000.0003
           device address 0610.0002 nwkID 0x3 enabled
@@ -633,8 +634,8 @@ Device EUI: 0f0e.0e0d.0000.0003
           appname: N/A
           latitude: N/A
           longitude: N/A
-          appskey: 85b0.10b6.51c8.34d3
-          nwkskey: 9e58.3c0b.4b64.789a
+          appskey: 85b0.10b6.51c8.34d3.65a2.8622.80c2.7761
+          nwkskey: 9e58.3c0b.4b64.789a.882a.671f.9bc6.220c
           data rate: N/A
           average SNR: N/A
 ```
@@ -647,6 +648,7 @@ floranet> device show 0f0e.0e0d.0000.0003
 Device EUI: 0f0e.0e0d.0000.0003
           device address 0610.0002 nwkID 0x3 enabled
           name: abp_device_01
+          class: C
           application EUI: 0a0b.0c0d.0a0b.0c0d
           activation: Personalization (ABP)
           appname: N/A
@@ -658,14 +660,15 @@ Device EUI: 0f0e.0e0d.0000.0003
           average SNR: N/A
 ```
 
-* Add an OTAA device, deveui is **0f0e.0e0d.0000.1234**, with an appname **deviceId001**.
+* Add an OTAA device, Class A. deveui is **0f0e.0e0d.0000.1234**, with an appname **deviceId001**.
  
 ```
-floranet> device add 0f0e.0e0d.0000.1234 name=otaa_device_22 otaa=yes appeui=0a0b.0c0d.0a0b.0c0d appname=deviceId001 enabled=yes
+floranet> device add 0f0e.0e0d.0000.1234 name=otaa_device_22 class=A otaa=yes appeui=0a0b.0c0d.0a0b.0c0d appname=deviceId001 enabled=yes
 floranet> device show 0f0e.0e0d.0000.1234
 Device EUI: 0f0e.0e0d.0000.1234
           device address 0000.0000 nwkID 0x0 enabled
           name: otaa_device_22
+          class: A
           application EUI: 0a0b.0c0d.0a0b.0c0d
           activation: Over the air (OTAA)
           appname: N/A
@@ -683,6 +686,7 @@ floranet> device show 0f0e.0e0d.0001.0203
 Device EUI: 0f0e.0e0d.0001.0203
           device address 0600.0001 nwkID 0x3 enabled
           name: ota_device_1
+          class: A
           application EUI: 0a0b.0c0d.0a0b.0c0d
           activation: Over the air (OTAA)
           appname: N/A

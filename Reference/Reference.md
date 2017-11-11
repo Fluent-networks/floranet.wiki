@@ -1,10 +1,10 @@
 [Home](https://github.com/Fluent-networks/floranet/wiki) > Reference Network
 
-This section provides the setp-by-step configuration for a reference IoT solution using LoRa devices, Floranet, and  an Azure IoT Hub cloud service. 
+This section provides the step-by-step configuration for a reference IoT network using LoRa devices, Floranet, and a Azure IoT Hub cloud service. 
 
-## Solution Design
+## Network Design
 
-The logical solution design diagram is shown below.
+The network design diagram is shown below.
 
 ![Reference Network](https://www.dropbox.com/s/9128tzjguld9e99/Reference-network.png?raw=1)
 
@@ -15,21 +15,21 @@ This simple network design consists of the components shown in the table below.
 |-----------------|------------------|-----------|
 | LoRa Devices | Multitech mDot Developer Kit | Class A devices | 
 | LoRa Gateway | Multiech Conduit Gateway | Equipped with LoRa 915MHz mCard |
-| Network Server | FloraNet | Installed on Ubunutu Linux 16.04 |
+| Network Server | FloraNet | Installed on Ubuntu Linux 16.04 |
 | Application Server | Microsoft Azure IoT Hub |  |
 
-The solution is designed such that devices will transmit simple temperature values, which will be received by FLoranet and forwarded to the Azure IoT Hub using the HTTPS protocol. The solution will utilise an application property that allows devices to send simple 4 byte float values, with the network server transmlating these values to JSON objects for telemetry consumption by Azure IoT Hub. To demonstrate both methods of authenticaiton, one device will be configured using ABP, and the other using OTAA. 
+The solution is designed such that devices will transmit simple temperature values as LoRaWAN payload, processed by Floranet and forwarded to the Azure IoT Hub using the HTTPS protocol. The solution will utilise a Floranet application property that allows devices to send simple 4 byte float values, with the network server transmlating these values to JSON objects for telemetry consumption by Azure IoT Hub. To demonstrate both methods of authentication, one device will be configured using ABP, and the other using OTAA.
 
 The network and application parameters are defined in the table below.
 
 | Parameter | Setting | Comments |
 |-----------------|------------------|-----------|
-| Frequency Band | AU915 | |
+| Frequency Band | AU915 | Australian 915-928 MHz |
 | Network ID | 0x3 |  Local: Experimental nodes |
-| OTAA Address Range | 0600.0001 - 060f.ffff | 
+| OTAA Address Range | 0600.0001 - 060f.ffff | Default | 
 | Application EUI | 0a0b.0c0d.0a0b.0c0d |  |
 | AppKey | 0937.c721.8c66.0b42 |  |
-| FPort | 1 | |
+| FPort | 15 | |
 
 
 ## Devices
@@ -41,7 +41,7 @@ The two devices are configured as per the following table.
 | ota_device  | 0f0e.0e0d.0001.0203 | azure_device01 | OTAA | - |
 | abp_device  | 0f0e.0e0d.0000.0001 | azure_device02 | ABP | 0610.0000 |
 
-Each device is programmed using the Mbed OS repository [LoraWAN-demo-72](https://os.mbed.com/teams/Semtech/code/LoRaWAN-demo-72/). Refer to this page for information for configuration of the device and applicaiton paaramters within the applicaiton code. For our reference network, the following code snippets are used.
+Each device is programmed using the Mbed OS repository [LoraWAN-demo-72](https://os.mbed.com/teams/Semtech/code/LoRaWAN-demo-72/). Refer to this page for information for detailed configuration of the device and applicaiton paaramters within the source code. For our reference network, the following code snippets are used.
 
 ### ota_device
 
@@ -118,7 +118,42 @@ Each device is programmed using the Mbed OS repository [LoraWAN-demo-72](https:/
 
 **Message Payload**
 
-For both devices, we include the following code in **main.cpp** to generate a float value to be sent as the application's temperature payload. We will periodically send this data using fport 15.
+For both devices, we include the following code in **main.cpp** to generate a float value to be sent as the application's temperature payload. We will periodically send a confirmed message with the temperature with a random value between 42 and 50, using fport 15. 
+
+```
+/*!
+ * Join requests trials duty cycle.
+ */
+#define OVER_THE_AIR_ACTIVATION_DUTYCYCLE           10000000  // 10 [s] value in us
+
+/*!
+ * Defines the application data transmission duty cycle. 30s, value in [us].
+ */
+#define APP_TX_DUTYCYCLE                            30000000
+
+/*!
+ * Defines a random delay for application data transmission duty cycle. 10s,
+ * value in [us].
+ */
+#define APP_TX_DUTYCYCLE_RND                        10000000
+
+/*!
+ * Default mote datarate
+ */
+#define LORAWAN_DEFAULT_DATARATE                    DR_4
+
+/*!
+ * LoRaWAN confirmed messages
+ */
+#define LORAWAN_CONFIRMED_MSG_ON                    true
+
+/*!
+ * LoRaWAN Adaptive Data Rate
+ *
+ * \remark Please note that when ADR is enabled the end-device should be static
+ */
+#define LORAWAN_ADR_ON                              1
+```
 
 ```
 /*!
@@ -129,7 +164,6 @@ For both devices, we include the following code in **main.cpp** to generate a fl
 ```
 
 ```
-
 /*!
  * \brief   Prepares the payload of the frame
  */
@@ -141,36 +175,36 @@ static void PrepareTxFrame( uint8_t port )
     {
     case 15:
         {
-        	// Generate a random number 0 < a < 3.0 and add to 42
-        	v = ((float)rand()/(float)(RAND_MAX)) * 3.0;
+        	// Generate a random number 0 < a < 8.0 and add to 42
+        	v = ((float)rand()/(float)(RAND_MAX)) * 8.0;
         	temp = 42.0 + v;
 
         	AppDataSize = sizeof(temp);
         	std::memcpy(AppData, &temp, AppDataSize);
-        	if( IsTxConfirmed == true )
-            {
-                AppData[1] = LoRaMacDownlinkStatus.DownlinkCounter >> 8;
-                AppData[2] = LoRaMacDownlinkStatus.DownlinkCounter;
-                AppData[3] = LoRaMacDownlinkStatus.Rssi >> 8;
-                AppData[4] = LoRaMacDownlinkStatus.Rssi;
-                AppData[5] = LoRaMacDownlinkStatus.Snr;
-            }
         }
         break;
 ```
 
 
-Once compiled, the project binary is installed to the MDot device's flash storage.
+Once compiled, the project binary is installed to each MDot device's flash storage.
 
 
 ## Gateway
 
-The single gateway used is connected to a wired Ethernet port on the same LAN as FLoranet server. For the Mulitech Conduit, it is necessary to change the system to operate as a Basic Packet Forwarder. Instructions for doing this:
+A single Multitech Conduit gateway is connected to a wired Ethernet port on the same LAN as Floranet server. To configure an IP address on the interface, login to the gateway's web interface and perform the following steps:
 
-* [Conduit AEP: Convert to Basic Packet Forwarder](!http://www.multitech.net/developer/software/lora/aep-lora-packet-forwarder/)
-* [Conduit mLinux: Convert to Basic Packet Forwarder](!http://www.multitech.net/developer/software/lora/conduit-mlinux-convert-to-basic-packet-forwarder/)
+* Choose the **Setup** item from the menu then **Network Interfaces**
+* Edit the **eth0** interface by clicking the icon under **Options**
+* In the popup window configure the approriate address information. See below.
 
-The **global.json** file used for the reference network is included below. Note that Australia 915-928 MHz band is being used, and the FloraNet server is listening on the IP address 192.168.1.100 and UDP port 1700.
+<img src="https://www.dropbox.com/s/t9zbcm894vlliqo/conduit-netinterface.png?raw=1" width="300">
+
+For the Mulitech Conduit, it is necessary to change the system to operate as a Basic Packet Forwarder. Instructions for doing this:
+
+* [Conduit AEP: Convert to Basic Packet Forwarder](http://www.multitech.net/developer/software/lora/aep-lora-packet-forwarder/)
+* [Conduit mLinux: Convert to Basic Packet Forwarder](http://www.multitech.net/developer/software/lora/conduit-mlinux-convert-to-basic-packet-forwarder/)
+
+As per the guides above, the **global.json** file used for the reference network is included below. Note that Australia 915-928 MHz band is being used, and the FloraNet server is listening on the IP address 192.168.1.100, UDP port 1700.
 
 ```
 {
@@ -384,22 +418,34 @@ The **global.json** file used for the reference network is included below. Note 
 
 ## Azure IoT Hub
 
-Azure IoT Hub is a component of Microsoft's cloud-hosted IoT solution. As shown in the architecture diagram below, Azure IoT Hub provides reliable bidirectional communications betweenIoT devices and a solution back end. Note additional Azure IoT services are implemented to deliver a complete IoT solution; in this reference implementation we will only deal with the IoT Hub component to verify connectivity.
+Azure IoT Hub is a component of Microsoft's cloud-hosted IoT solution. As shown in the architecture diagram below, Azure IoT Hub provides reliable bidirectional communications between IoT devices and a solution back end. Note additional Azure IoT services are required to build a complete IoT solution; in this reference implementation we will only deal with the IoT Hub component to verify device-to-cloud messaging.
 
 ![Azure IoT Architecture](https://www.dropbox.com/s/rwmiwrg85ujypez/azure-architecture.png?raw=1)
 
-As outlined in the [Setup Guide](!https://github.com/Fluent-networks/floranet/wiki/Setup-Guide), Floranet only supports the  Azure HTTPS protocol to send time-series telemetry from devices, and to receive Azure IoT cloud-to-device messages. As per the architecture diagram, Floranet acts as a IP-capable device that proxies for the connected LoRa wireless devices. implementing the Azure IoT Hub interface via HTTPS.
+As outlined in the [Setup Guide](!https://github.com/Fluent-networks/floranet/wiki/Setup-Guide), Floranet only supports the  Azure HTTPS protocol to send time-series telemetry from devices, and to receive Azure IoT cloud-to-device messages. As per the architecture diagram, Floranet acts as a IP-capable device that proxies for the connected LoRa wireless devices.
 
-In order to verify the transfer of device applicaiton data to an IoT Hub test instance, we will use the [Device Explorer](!https://github.com/Azure/azure-iot-sdks/releases/download/2016-11-17/SetupDeviceExplorer.msi) application.
 
 ### Create the Test IoT Hub
 
+To create an Azure IoT hub, follow the steps in the Azure guide [Create an IoT hub using the Azure portal](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-create-through-portal). Once completed, we will use three parameters defined in the IoT Hub configuration.
 
+|Setting | Parameter | Typical Value | 
+|----| --------- | ------------ |
+| Overview | **hostname** | **_iothubname_.azure-devices.net** | 
+| Shared Access Policies | Policy name | **iothubowner** |
+| Shared Access Policies | iothubowner Primary key | _alphanumeric string_ |
+
+### Create the IoT Hub Devices
+
+In the Azure portal, choose **Device Explorer** in the IoT Hub, and click **Add**. Create the following devices:
+
+* azuredevice01
+* azuredevice02
 
 
 ## FloraNet
 
-Based on the applicaiton requirements outlined above, we will configure Floranet's system parameters as shown below.
+Based on the application requirements outlined above, we will configure Floranet's system parameters as shown below.
 
 | Parameter | Value | Comment |
 | --------- | ------------ | ----------- |
@@ -440,7 +486,6 @@ $ floranet -c database.cfg -d -f
 
 ## System Configuration
 
-
 Set the required system parameters using **floracmd** as shown.
 
 ```
@@ -468,16 +513,16 @@ floranet>
 
 ## Application Configuration
 
-Create a new application that defines the security context for our devices. Ensure the parameters (AppEUI and Appkey) match those defined above.
+Create a new application that defines the security context for our devices. Ensure the parameters (**AppEUI** and **Appkey**) match those defined above.
 
 
 ```
-floranet> app add 0a0b.0c0d.0a0b.0c0d name='Azure IoT Test App' appkey=0937.c721.8c66.0b42 appnonce=04fe92 fport=1
+floranet> app add 0a0b.0c0d.0a0b.0c0d name='Azure IoT Test App' appkey=0173.1516.38ae.c2a6.abf7.2588.09cf.4f3c appnonce=04fe92 fport=15
 floranet> app show 0a0b.0c0d.0a0b.0c0d
 Application EUI: 0a0b.0c0d.0a0b.0c0d
           name: Azure IoT Test App
           domain: -
-          fport: 1
+          fport: 15
           interface: -
 ```
 
@@ -502,16 +547,16 @@ floranet> app show 0a0b.0c0d.0a0b.0c0d
 Application EUI: 0a0b.0c0d.0a0b.0c0d
           name: Azure IoT Test App
           domain: -
-          fport: 22
+          fport: 15
           interface: 1
           Properties:
 ```
 
 #### Application Property
 
-The final setp of the applicaiton configuration involves mapping application data received from devices as a float value that is sent to the IoT hub as a JSON object with a 'Temperature' key.
+The final step of the applicaiton configuration involves mapping application data received from devices as a float value, to be sent to the IoT hub as a JSON object with a 'Temperature' key.
 
-We create the application property as follows.
+We create this application property as follows, and diplay the final application configuration.
 
 ```
 floranet> property add 0a0b.0c0d.0a0b.0c0d name=Temperature type=float port=15
@@ -538,11 +583,11 @@ test           192.168.1.125    0080.0000.b1af.0000     Yes      26
 
 ## Device Configuration
 
-Finally we will add our devices as per the infromation provided above, associating both with our defined application.
+Finally we will add our devices as per the requirements provided above, associating both with our defined application via the **appeui** parameter. We use the **appname** parameter to identify each device to the upstream Azure IoT Hub service.
 
 ```
 floranet> device add 0f0e.0e0d.0001.0203 name=ota_device appeui=0a0b.0c0d.0a0b.0c0d otaa=yes enabled=yes appname=azure_device01
-floranet> device add 0f0e.0e0d.0000.0001 name=abp_device appeui=0a0b.0c0d.0a0b.0c0d otaa=no devaddr=0610.0000 nwkskey=aeb4.8d4c.6e9e.a5c4.8c37.e4f1.32aa.8516 appskey=7987.a96f.267f.0186.b739.eed4.80fc.2b3c appname=azure_device02 enabled=yes 
+floranet> device add 0f0e.0e0d.0000.0001 name=abp_device appeui=0a0b.0c0d.0a0b.0c0d otaa=no devaddr=0610.0000 nwkskey=aeb4.8d4c.6e9e.a5c4.8c37.e4f1.32aa.8516 appskey=7987.a96f.267f.0a86.b739.eed4.80fc.2b3c appname=azure_device02 enabled=yes 
 floranet> device show all
 Device         DeviceEUI               DevAddr     Enabled  Act  Average-SNR 
 abp_device     0f0e.0e0d.0000.0001     0610.0000   Yes      ABP  N/A         
@@ -550,6 +595,67 @@ ota_device     0f0e.0e0d.0001.0203     0000.0000   Yes      OTA  N/A
 ```
 
 
+
+## Testing and Verification
+
+### Gateway Connectivity
+
+Once started, the gateway will start exchanging GWMP messages to Floranet. The log indicates the gateway is connected via the following messages.
+
+```
+2017-11-11T16:57:12+1000 [Floranet#debug] Received '\x01\xf8\r\x02\x00\x80\x00\x00\x00\x00\xa3\xf9' from 192.168.1.125:57102
+2017-11-11T16:57:12+1000 [Floranet#debug] Received PULL_DATA from 192.168.1.125:57102
+2017-11-11T16:57:12+1000 [Floranet#debug] Sending PULL_ACK message to 192.168.1.125:57102
+2017-11-11T16:57:12+1000 [Floranet#debug] Sending '\x01\xf8\r\x04\x00\x80\x00\x00\x00\x00\xa3\xf9' to 192.168.1.125:57102
+```
+
+### Device Connectivity
+
+When the OTA device is powered up, it will send a Join Request message to Floranet, which will respond with the Join Accept. The following log messages demonstrate this sequence.
+
+```
+2017-11-11T17:13:11+1000 [Floranet#debug] Received '\x01x\xb0\x00\x00\x80\x00\x00\x00\x00\xa3\xf9{"rxpk":[{"tmst":1946593944,"time":"2017-11-11T07:12:24.993659Z","chan":8,"rfch":0,"freq":915.900000,"stat":1,"modu":"LORA","datr":"SF8BW500","codr":"4/5","lsnr":10.0,"rssi":-34,"size":23,"data":"AA0MCwoNDAsKAwIBAA0ODg/QRfgdsU4="}]}' from 192.168.1.125:56246
+2017-11-11T17:13:11+1000 [Floranet#info] Successful Join request from DevEUI 0f0e.0e0d.0001.0203 for AppEUI 0a0b.0c0d.0a0b.0c0d | Assigned address 0600.0001
+2017-11-11T17:13:11+1000 [Floranet#info] Sending join response for devaddr 0600.0001
+2017-11-11T17:13:11+1000 [Floranet#debug] Sending PULL_RESP message to 192.168.1.125:57102
+2017-11-11T17:13:11+1000 [Floranet#debug] Sending '\x01\x00\x00\x03{"txpk":{"tmst":1947593944,"freq":923.3,"rfch":0,"powe":26,"modu":"LORA","datr":"SF9BW500","codr":"4/5","ipol":true,"size":17,"data":"IIdVh5MbEm9pEenIp4eLg4E","ncrc":false}}' to 192.168.1.125:57102
+2017-11-11T17:13:11+1000 [Floranet#debug] Sending PULL_RESP message to 192.168.1.125:57102
+2017-11-11T17:13:11+1000 [Floranet#debug] Sending '\x01\x00\x00\x03{"txpk":{"tmst":1948593944,"freq":923.3,"rfch":0,"powe":26,"modu":"LORA","datr":"SF12BW500","codr":"4/5","ipol":true,"size":17,"data":"IIdVh5MbEm9pEenIp4eLg4E","ncrc":false}}' to 192.168.1.125:57102
+```
+
+Once connected and sufficient messages are received, we can check the device's connectivity via floracmd:
+
+```
+floranet> device show all
+Device         DeviceEUI               DevAddr     Enabled  Act  Average-SNR 
+ota_device     0f0e.0e0d.0001.0203     0600.0001   Yes      OTA  11.00 dBm   
+abp_device     0f0e.0e0d.0000.0001     0610.0000   Yes      ABP  N/A      
+```
+
+Note that you can also connect a VT100 terminal to the device via it's USB interface, and verify it is authenticated and is sending messages.
+
+<img src="https://www.dropbox.com/s/pvyevjc8q3pqi6e/otaa-device-term.png?raw=1" width=500>
+
+The ABP device does not require the Join procedure, and simply uses its pre-defined paramaters to start sending application messages. 
+
+<img src="https://www.dropbox.com/s/gk4f4chc3veg3ox/abp-device-term.png?raw=1" width=500>
+
+
+### Azure Device-to-Cloud Messaging
+
+As LoRaWAN messages are received from each device, Floranet uses the application property to send Azure device-to-cloud messages to the configured IoT Hub instance. 
+
+In order to verify the transfer of device application data to the IoT Hub test instance, we will use the [Device Explorer](!https://github.com/Azure/azure-iot-sdks/releases/download/2016-11-17/SetupDeviceExplorer.msi) application.
+
+Once installed, under the **Configuration** tab, enter the IoT Hub connection string, which can be obtained from the Azure IoT Hub portal via **Shared access policies** and **iothubowner**. Click on the Copy button to copy the **Connection string - primary key** string, past it into the Configuration tab, and click **Update**.
+
+<img src="https://www.dropbox.com/s/meml7hpzz7i657e/devexplorer.png?raw=1" width=600>
+
+You can then click on the **Data** tab, choose a device from the dropdown list, and click on **Monitor** to view the messages being sent.
+
+<img src="https://www.dropbox.com/s/fqw6ajkf9f2jpm9/azuredevice01.png?raw=1" width=600>
+
+<img src="https://www.dropbox.com/s/9j42mh33e8n1x9d/azuredevice02.png?raw=1" width=600>
 
 
 
