@@ -4,4 +4,4 @@
 
 [Reference Network](https://github.com/Fluent-networks/floranet/wiki/Reference) 
 
-[REST API](https://github.com/Fluent-networks/floranet/wiki/Rest-Api)
+[REST API](https://github.com/Fluent-networks/floranet/wiki/Restapi)
