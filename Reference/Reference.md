@@ -14,11 +14,11 @@ This simple network design consists of the components shown in the table below.
 | Network Element | Specifications | Comments |
 |-----------------|------------------|-----------|
 | LoRa Devices | Multitech mDot Developer Kit | Class A devices | 
-| LoRa Gateway | Multiech Conduit Gateway | Equipped with LoRa 915MHz mCard |
+| LoRa Gateway | Multitech Conduit Gateway | Equipped with LoRa 915MHz mCard |
 | Network Server | FloraNet | Installed on Ubuntu Linux 16.04 |
 | Application Server | Microsoft Azure IoT Hub |  |
 
-The solution is designed such that devices will transmit simple temperature values as LoRaWAN payload, processed by Floranet and forwarded to the Azure IoT Hub using the HTTPS protocol. The solution will utilise a Floranet application property that allows devices to send simple 4 byte float values, with the network server transmlating these values to JSON objects for telemetry consumption by Azure IoT Hub. To demonstrate both methods of authentication, one device will be configured using ABP, and the other using OTAA.
+The solution is designed such that devices will transmit simple temperature values as LoRaWAN payload, processed by Floranet and forwarded to the Azure IoT Hub using the HTTPS protocol. The solution will utilise a Floranet application property that allows devices to send simple 4 byte float values, with the network server translating these values to JSON objects for telemetry consumption by Azure IoT Hub. To demonstrate both methods of authentication, one device will be configured using ABP, and the other using OTAA.
 
 The network and application parameters are defined in the table below.
 
@@ -41,7 +41,7 @@ The two devices are configured as per the following table.
 | ota_device  | 0f0e.0e0d.0001.0203 | azure_device01 | OTAA | - |
 | abp_device  | 0f0e.0e0d.0000.0001 | azure_device02 | ABP | 0610.0000 |
 
-Each device is programmed using the Mbed OS repository [LoraWAN-demo-72](https://os.mbed.com/teams/Semtech/code/LoRaWAN-demo-72/). Refer to this page for information for detailed configuration of the device and applicaiton paaramters within the source code. For our reference network, the following code snippets are used.
+Each device is programmed using the Mbed OS repository [LoraWAN-demo-72](https://os.mbed.com/teams/Semtech/code/LoRaWAN-demo-72/). Refer to this page for information for detailed configuration of the device and application parameters within the source code. For our reference network, the following code snippets are used.
 
 ### ota_device
 
@@ -50,7 +50,7 @@ Each device is programmed using the Mbed OS repository [LoraWAN-demo-72](https:/
 ```
 /*!
  * When set to 1 the application uses the Over-the-Air activation procedure
- * When set to 0 the application uses the Personalization activation procedure
+ * When set to 0 the application uses the Personalisation activation procedure
  */
 #define OVER_THE_AIR_ACTIVATION                     1
 
@@ -195,16 +195,16 @@ A single Multitech Conduit gateway is connected to a wired Ethernet port on the 
 
 * Choose the **Setup** item from the menu then **Network Interfaces**
 * Edit the **eth0** interface by clicking the icon under **Options**
-* In the popup window configure the approriate address information. See below.
+* In the popup window configure the appropriate address information. See below.
 
 <img src="https://www.dropbox.com/s/t9zbcm894vlliqo/conduit-netinterface.png?raw=1" width="300">
 
-For the Mulitech Conduit, it is necessary to change the system to operate as a Basic Packet Forwarder. Instructions for doing this:
+For the Multitech Conduit, it is necessary to change the system to operate as a Basic Packet Forwarder. Instructions for doing this:
 
 * [Conduit AEP: Convert to Basic Packet Forwarder](http://www.multitech.net/developer/software/lora/aep-lora-packet-forwarder/)
 * [Conduit mLinux: Convert to Basic Packet Forwarder](http://www.multitech.net/developer/software/lora/conduit-mlinux-convert-to-basic-packet-forwarder/)
 
-As per the guides above, the **global.json** file used for the reference network is included below. Note that Australia 915-928 MHz band is being used, and the FloraNet server is listening on the IP address 192.168.1.100, UDP port 1700.
+As per the guides above, the **global.json** file used for the reference network is included below. Note that the Australian 915-928 MHz band is being used, and the FloraNet server is listening on the IP address 192.168.1.100, UDP port 1700.
 
 ```
 {
@@ -466,7 +466,7 @@ Based on the application requirements outlined above, we will configure Floranet
 
 FLoraNet is installed on the target system as per the [Setup Guide](!https://github.com/Fluent-networks/floranet/wiki/Setup-Guide). 
 
-In the following setps, we will assume a fresh installation, with factory defaults loaded when the server is first started. 
+In the following steps, we will assume a fresh installation, with factory defaults loaded when the server is first started. 
 
 ```
 $ floranet -c database.cfg -d -f
@@ -554,9 +554,9 @@ Application EUI: 0a0b.0c0d.0a0b.0c0d
 
 #### Application Property
 
-The final step of the applicaiton configuration involves mapping application data received from devices as a float value, to be sent to the IoT hub as a JSON object with a 'Temperature' key.
+The final step of the application configuration involves mapping application data received from devices as a float value, to be sent to the IoT hub as a JSON object with a 'Temperature' key.
 
-We create this application property as follows, and diplay the final application configuration.
+We create this application property as follows, and display the final application configuration.
 
 ```
 floranet> property add 0a0b.0c0d.0a0b.0c0d name=Temperature type=float port=15
