@@ -8,24 +8,25 @@ This section provides details of Floranet's REST API endpoints. The API is used 
 
 Returns JSON data about a single device.
 
-* **URL**
+### URL
 
 	/api/v1.0/device/:deveui
 
-* **URL Parameters**
+### URL Parameters
 
-	**Required**:
+**Required**:
 	
-	deveui=[integer]
+deveui=[integer]
 	
-* **Data Parameters**
+### Data Parameters
 
-	None
+None
 	
-* **Success Response:**
+### Success Response:
 
-	* **Code:** 200
-	* **Content:** 
+**Code:** 200 OK
+
+**Content:** 
 
 ```
 {
@@ -49,16 +50,18 @@ Returns JSON data about a single device.
 ```
 
 
-* **Error Responses**:
+### Error Responses:
 
 
-	* **Code:** 401 UNAUTHORIZED
-```{
+**Code:** 401 UNAUTHORIZED
+
+```
+{
     "message": "The server could not verify that you are authorized to access the URL requested.  You either supplied the wrong credentials (e.g. a bad password), or your browser doesn't understand how to supply the credentials required."
 }
 ```
 
-	* **Code**: 404 NOT FOUND
+**Code**: 404 NOT FOUND
 
 ```
 {
@@ -68,7 +71,7 @@ Returns JSON data about a single device.
 }
 ```
 
-* Sample Call
+### Sample Call
 
 ```
   $.ajax({
@@ -79,7 +82,7 @@ Returns JSON data about a single device.
       console.log(r);
     }
   });
- ```
+```
 
 
 
