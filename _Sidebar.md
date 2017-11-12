@@ -2,6 +2,6 @@
 
 [Setup Guide](https://github.com/Fluent-networks/floranet/wiki/Setup-Guide)
 
-[Reference Network](https://github.com/Fluent-networks/floranet/wiki/Reference) 
+[Reference Network](https://github.com/Fluent-networks/floranet/wiki/Reference-Network) 
 
-[REST API](https://github.com/Fluent-networks/floranet/wiki/Restapi)
+[REST API](https://github.com/Fluent-networks/floranet/wiki/Rest-API)
