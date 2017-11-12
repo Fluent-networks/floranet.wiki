@@ -53,10 +53,10 @@ Returns JSON data about a single device.
 
 
 	* **Code:** 401 UNAUTHORIZED
-``{
+```{
     "message": "The server could not verify that you are authorized to access the URL requested.  You either supplied the wrong credentials (e.g. a bad password), or your browser doesn't understand how to supply the credentials required."
 }
-``
+```
 
 	* **Code**: 404 NOT FOUND
 
