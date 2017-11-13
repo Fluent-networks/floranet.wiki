@@ -129,7 +129,7 @@ Devices will utilise the _fport_ parameter within LoRaWAN messages to distinguis
 
 Ultimately, the aim of any IoT network implementation is to enable the exchange of messages from sensor or actuation devices and the corresponding IoT application. There is a wide range of IoT platforms that can be utilised, including large cloud providers, device management and connectivity platforms, and industry-specific solutions.
 
-Some fo the more popular cloud-based platforms include:
+Some of the more popular cloud-based platforms include:
 
 * Amazon Web Services (AWS) IoT
 * Microsoft Azure IoT
