@@ -157,7 +157,7 @@ $ floranet -c database.cfg -f
 
 ### Overview
 
-Floranet provides you with the ability to configure the logical representations of associated LoRaWAN IoT elements, including devices, gateways, applications and application interfaces. For more information about LoRa technology, refer to the [LoRa Overview](https://github.com/Fluent-networks/floranet/wiki/Lora-Overview).
+Floranet provides you with the ability to configure the logical representations of associated LoRaWAN IoT elements, including devices, gateways, applications and application interfaces. For more information about LoRa technology, refer to the [LoRaWAN Overview](https://github.com/Fluent-networks/floranet/wiki/LoraWAN-Overview).
 
 Floranet is configured using a command-line tool called **floracmd**. floracmd allows you to configure all aspects of the server, the connected LoRa networks, and upstream application server interfaces. floracmd uses a set of CLI commands to communicate to a Floranet server via the server's REST management interface.
 
@@ -481,14 +481,14 @@ Application EUI: 0a0b.0c0d.0a0b.0c0d
 
 ## Application Properties
 
-Application properties are an optional feature that assists devices in efficiently sending data to upstream application servers. Application properties use LoRaWAN ports to mark message data as a particular data type, enabling application data to be translated to upstream application server data formats while meeting LoRaWAN constrained message payload size. 
+Application properties are an optional feature that assists devices in efficiently sending data to upstream application servers. Application properties use LoRaWAN ports to mark message data as a particular data type, enabling the data to be translated to an upstream application server data format. This optimises LoRaWAN constrained message payloads. 
 
 An example serves to illustrate the use of application properties. Assume we have devices that are required to transmit a temperature measurement to an Azure IoT Hub application. An example Azure device-to-cloud JSON encoded message payload message might look like:
 
 ```
-{ "Temperature": 42.4620 }
+{ ""deviceID": "azuredevice01", Temperature": 42.4620 }
 ```
-Assuming the device is operating in the US915 LoRaWAN band at DR0, the maximum LoRaWAN MAC message payload length is 11 bytes, and the message above cannot be accommodated in one message.
+Assuming the device is operating in the US915 LoRaWAN band at DR0, the maximum LoRaWAN MAC message payload length is 11 bytes, and the message above cannot be accommodated via a single uplink message.
 
 An application property has the following parameters.
 

@@ -2,5 +2,6 @@
 
 [Devices](https://github.com/Fluent-networks/floranet/wiki/Rest-APi#devices)
 
-* [Show Device](https://github.com/Fluent-networks/floranet/wiki/Rest-APi#show-device)
+* [Show a Device](https://github.com/Fluent-networks/floranet/wiki/Rest-APi#show-device)
+* [Show All Devices](https://github.com/Fluent-networks/floranet/wiki/Rest-APi#show-all-devices)
 
