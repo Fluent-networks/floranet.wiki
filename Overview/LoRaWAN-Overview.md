@@ -7,7 +7,7 @@ This section provides a high level overview of LoRaWAN networks, focussing on th
 
 LoRaWAN is one type of Low Power WAN (LPWAN). LPWANs are wireless wide area networks designed to allow long-range communications at a low bit rates, with the aim of enabling end devices to operate for extended periods of time (years) using battery power. 
 
-In general, a LPWAN connects devices - typically low power embedded systems or microcontrollers - that are equipped with a wireless network interface. These devices communicate via wireless protocols to a fixed, powered gateway, which in tern connects to an IP internetwork, or the Internet.
+In general, a LPWAN connects devices - typically low power embedded systems or microcontrollers - that are equipped with a wireless network interface. These devices communicate via wireless protocols to a fixed, powered gateway, which in turn connects to an IP internetwork, or the Internet.
 
 LoRaWAN is a LPWAN technology standard developed and maintained by the LoRa Alliance, an industry-based association consisting of telecommunication companies, manufacturers, system integrators and others. The technology platform can be segmented into two broad components:
 
